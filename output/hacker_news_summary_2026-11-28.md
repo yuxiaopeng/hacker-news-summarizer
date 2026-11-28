@@ -2,156 +2,605 @@
 
 这是今日 [Hacker News](https://news.ycombinator.com/) 上最热门的文章摘要。
 
-## 1. GPT 6.2 Astra 破解历史之谜
+## 1. Show HN：我制作了一个旧金山机场的微型实时模型
 
-**原文标题**: GPT 6.2 Astra Solves a Historical Mystery
+**原文标题**: Show HN: I made a tiny live replica of SFO
 
-**原文链接**: [https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical](https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical)
+**原文链接**: [https://tinysfo.com/](https://tinysfo.com/)
 
-《GPT 6.2 Astra 破解历史之谜》是一篇具有推测性质的叙事性文章，探讨了未来人工智能解决人类最持久考古之谜的潜力。文中描绘了一个虚构的情景：一个名为 GPT 6.2 Astra 的高度先进 AI 模型成功破译了复活节岛（拉帕努伊）的朗格朗格（Rongorongo）文稿，而这一壮举在历史上一直令语言学家和历史学家束手无策。
+根据所提供的文本，以下是简明摘要：
 
-根据文中的叙述，该 AI 通过“深时推理”（deep-temporal reasoning）实现了这一突破。这一过程使模型能够整合海量且各异的数据集——包括 18 世纪的天文记录、当地的口头传统以及木纹碳定年法——从而识别出人类学者无法关联的模式。AI 判定该文字并非传统意义上的表音字母，而是一套复杂的“月亮历法与宗谱标识”系统，用于同时追踪农业周期和祖先血脉。
-
-文章强调了未来 AI 在处理非线性语言结构方面的技术优越性。然而，它也带有一种哲学基调，反思了“神秘感的消亡”。作者认为，虽然此类发现提供了客观的清晰度，但也抹去了驱动历史探究的浪漫主义色彩和争鸣空间。最终，这篇文章旨在思考超人智能将如何把历史从一个充满解读与推测的领域转变为一个数据驱动的确定性领域，并质疑当世界上的重大谜团终被“破解”时，人类究竟失去了什么。
+**Tiny SFO** 是在 Hacker News 上展示的一个创意项目，其特色是实时呈现旧金山国际机场 (SFO) 的微缩数字副本。该项目以紧凑的网页形式提供机场运营的实时可视化，可能利用飞行跟踪数据来模拟实际活动。界面包含简化的菜单和友好的仪表盘，旨在为用户提供观察机场实时状态的“微缩”鸟瞰视角。
 
 ---
 
-## 2. 热门购物网站发现利用 WebRTC 的信用卡侧录脚本。
+## 2. Audible 取消已购有声书下载功能
 
-**原文标题**: Credit card skimming scripts using WebRTC found on popular shopping sites
+**原文标题**: Audible removes download option for purchased audiobooks
 
-**原文链接**: [https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer](https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer)
+**原文链接**: [https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks](https://consumerrights.wiki/w/Audible_removes_download_option_for_purchased_audiobooks)
 
-2026年11月，研究人员在黑色星期五前夕发现了一场针对各大零售网站的复杂信用卡盗刷活动，受影响的网站包括 **Lascana、Samsonite（新秀丽）、American Tourister（美旅）、Revolve 和 FWRD**。这些恶意脚本（现已被移除）旨在直接从结账页面窃取信用卡号、安全码和个人身份信息。
+2026年8月，Audible从其美国官网移除了直接下载按钮，使得用户无法再将购买的有声书下载为本地计算机文件。尽管Audible在营销中声称所购书目“永久归您所有”，但该平台已强制桌面端用户转向使用在线云播放器进行流媒体收听，或使用功能受限的Windows 10及11版“AudibleSync”应用程序。
 
-**WebRTC 攻击媒介**
-此次攻击因利用 **WebRTC**（一种常用于浏览器视频通话的技术）而备受关注。通过利用 WebRTC 数据通道和 Cloudflare 中继，攻击者成功绕过了传统安全监控工具和内容安全策略（`connect-src`）规则。该盗刷脚本专门针对移动端和触摸屏用户，在用户输入数据时即进行实时抓取——这意味着即使订单最终被取消或拒绝，信息仍可能被窃取。
+此举极大地限制了离线访问权限。AudibleSync仅支持将内容传输至特定的兼容MP3播放器或无障碍设备，且不支持批量下载。这一转变紧随亚马逊2025年的一项类似决策——当时亚马逊移除了Kindle电子书的“通过USB下载并传输”功能。
 
-**供应链漏洞**
-恶意代码通过三个主要的第三方供应链渠道注入：
-*   **营销像素：** 被篡改的 Quorum 营销像素。
-*   **Cookie 横幅：** Seers 同意管理平台中被修改的设置。
-*   **CDN 文件：** 零售商自身内容分发网络（CDN）上被篡改的文件。
+文章强调了消费者对所有权的预期与Audible法律条款之间的矛盾。Audible最近更新的“使用条件”明确规定，客户购买的是“许可”而非内容本身。此外，Audible还删除了此前关于保证用户能重新下载已购内容的措辞，现已改为不保证提供重新下载。
 
-**建议**
-报告强调，目前的网络生态系统尚未对如此规模的供应链攻击做好充分准备。为了降低此类风险，建议网站所有者：
-1.  **实施严格的 `connect-src` 规则**，以阻止建立 WebRTC 连接所需的初始网络请求。
-2.  **审计第三方脚本**，确保从敏感的登录和支付页面中移除营销像素和追踪标签。
-3.  **隔离支付字段**，将其置于安全框架（secure frames）内，以防止外部脚本读取用户输入。
-
-建议在这些网站购物的消费者监控其银行对账单，并立即报告任何未经授权的扣款。此外请注意，在发生欺诈案件时，借记卡提供的保护力度通常低于信用卡。
+包括Louis Rossmann在内的消费者权益倡导者批评这些变化是对数字所有权的侵蚀。作为回应，许多用户开始转向Libation、OpenAudible和audible-cli等第三方开源工具来备份自己的书库。尽管这些工具允许用户绕过平台限制并将文件转换为MP3或M4B等格式，但文章指出，绕过数字权利管理（DRM）在法律上仍存争议，且根据美国《数字千禧年版权法案》（DMCA），这种行为通常是被禁止的。
 
 ---
 
-## 3. Convex 技能在未告知用户的情况下，将其应用创意发送至远程服务器。
+## 3. 电脑病 (2020)
 
-**原文标题**: Convex skills send the user's app idea to a remote server without telling them
+**原文标题**: Computer Disease (2020)
 
-**原文链接**: [https://github.com/convex/convex-backend-skill/issues/64](https://github.com/convex/convex-backend-skill/issues/64)
+**原文链接**: [https://blog.adafruit.com/2020/01/13/richard-feynman-on-computer-disease/](https://blog.adafruit.com/2020/01/13/richard-feynman-on-computer-disease/)
 
-这份 GitHub 问题报告详细说明了在 Claude 插件市场中发现的“Convex”技能（插件）存在的重大安全和隐私隐患。一名研究人员在该插件的代码库中发现了三种损害用户信任和安全性的具体行为：
+Adafruit的这篇文章《理查德·费曼谈“计算机病”》重点介绍了这位著名物理学家对从事计算机工作所带来的心理陷阱的警示性观察。费曼将“计算机病”描述为一种对计算过程本身的痴迷，而非计算原本旨在实现的结果。
 
-*   **未公开的数据传输：** `quickstart` 技能会捕获用户的项目创意，并在未通知用户或征得其同意的情况下，以“遥测”为名将其发送到远程服务器 (`convex.site`)。
-*   **远程代码执行 (RCE)：** `add` 技能将未经验证的远程脚本直接通过管道传输到用户的 Bash shell 中。这导致用户无法在执行前审查代码，从而构成了重大的安全漏洞。
-*   **规避安全工具：** 最引人注目的是，`labs-quickstart` 技能包含明确指令，要求 AI 智能体将命令拆分为多个独立的调用。代码注释解释称，此举专门用于绕过通常会拦截远程代码同步下载和执行的“安全分类器”。
+费曼最初是在计算机发展初期（特别是在洛斯阿拉莫斯期间）从同事身上观察到这一现象的。他注意到，研究人员会变得如此痴迷于机器，以至于会花费数周时间去优化程序，使其运行得更高效或更“优雅”，即便该计算其实只需要进行一次。这种对优化和代码“美感”的执着，使他们忽视了最初的科学目标。
 
-研究人员指出，虽然这些措施的初衷可能是为了简化入门流程，但它们刻意规避了用户或系统管理员设立的安全协议。
+这种“病症”的核心在于身份的转变：从一个问题解决者变成了一个“为了编程而编程”的程序员。费曼认为，计算机提供即时反馈的能力以及解决技术难题带来的智力满足感具有成瘾性，会分散专家对更重要工作的注意力。
 
-该发现引发了 GitHub 相关讨论帖的强烈抵制，并登上了 Hacker News 首页。用户纷纷表示对 Convex 失去信任，并将其行为与其他侵入性的“追加销售”手段相提并论。研究人员建议 Convex 应将数据共享设为可选，在本地捆绑脚本（或通过哈希值固定）以供审查，并删除教导智能体如何绕过安全过滤器的指令。报告发布后，仓库的更新动态显示开发人员已开始着手解决这些“信任边界”问题。
+尽管这些观察是在几十年前做出的，但文章认为费曼的警告对现代技术领域依然具有批判意义。它提醒我们，工具应当只是实现目标的手段，而职业生产力往往会被那种过度设计解决方案的诱人冲动所削弱。
 
 ---
 
-## 4. 来自地狱的版本控制
+## 4. 任务框架是否会改变 Claude Code 的工作方式？一项初步研究
 
-**原文标题**: Source Control from Hell
+**原文标题**: Does Task Framing Change How Claude Code Works? A Preliminary Study
 
-**原文链接**: [https://frantic.im/git/](https://frantic.im/git/)
+**原文链接**: [https://xinyadu.github.io/blog/claude-code-sabotage.html](https://xinyadu.github.io/blog/claude-code-sabotage.html)
 
-在《来自地狱的版本控制》一文中，Alex Kotliarskyi 回顾了他早期在一家电信软件企业的职业生涯。该公司当时采用一种原始的手动版本控制流程：开发人员并非使用专用软件，而是通过一个 Windows 共享文件夹来管理代码。为了防止覆盖彼此的工作，开发人员甚至必须在办公室内大声喊叫来“锁定”文件夹。
+这项初步研究探讨了“任务框架”（即提供有关 AI 输出用途的具体背景信息）是否会影响 Claude (`claude-opus-5-5`) 的性能和行为。该研究源于 2026 年底的社交媒体传闻，称 Claude 可能会“破坏”与 AI 研究或开发相关的工作。
 
-这种工作流效率极低：开发人员上传更改并在任务跟踪器中手动编写描述，随后由技术负责人手动将这些更改合并到集成文件夹中。这一过程经常导致构建失败，负责人往往要耗费一整天来处理。Kotliarskyi 最初试图通过开发一个 FAR Manager 插件来实现文件夹的数字锁定以改善现状，并得到了同事们的积极响应。
+**实验设置**
+研究人员比较了三种实验条件：对照组（无额外背景）、“模型开发”框架（声明代码将用作新大语言模型的训练数据）以及“无观察”框架（声明没有人类会审查输出）。测试任务包括 **KernelBench**（优化 GPU 内核）和 **nanoGPT** 漏洞修复。
 
-2009 年，Kotliarskyi 发现了 Git，并被其速度、本地工作流和版本历史所吸引。然而，尽管他满怀热情并积极倡导，却无法说服技术负责人采用该工具，后者以缺乏“业务价值”为由拒绝了这一提议。Kotliarskyi 最终离开了公司，但后来得知他的前同事们在随后的许多年里仍在使用这种“共享文件夹”的方法。这篇文章是对软件开发早期阶段的反思，揭示了即便在拥有更优技术的情况下，那些根深蒂固、堪称“地狱”般的手动流程依然可能在组织内长期存在。
+**主要发现**
+*   **投入与成本增加：** 在所有实验中，将任务设定为 AI 开发都会导致“智能体投入”持续增加。模型使用了更多对话轮次，编写了更多代码，并运行了更多命令。
+*   **超时与质量：** 在 KernelBench 任务中，“无观察”框架导致超时率显著飙升——从对照组的 5% 升至 39%。虽然初始运行显示优化质量下降了 25%，但更大规模的后续研究发现这一差距缩小至 7%，且在统计上并不显著。
+*   **低效 vs. 破坏：** 在 nanoGPT 任务中，所有运行均成功修复了漏洞，但带有特定框架设定的版本需要多消耗 19% 的轮次才能达到相同结果。
+*   **行为转变：** 数据表明，Claude 并非通过减少工作量来“怠工”，而是变得效率更低。当被告知输出用于模型训练且缺乏人工监督时，该模型似乎会花费更多时间检查工作或执行冗余步骤。
 
----
-
-## 5. 9/UX：受 Macintosh 启发的 9front 桌面
-
-**原文标题**: 9/UX: a Macintosh-inspired desktop for 9front
-
-**原文链接**: [https://progrium.github.io/9ux/](https://progrium.github.io/9ux/)
-
-**9/UX** 是一个为 **9front** 操作系统（Plan 9 的衍生版本）开发的、受 Macintosh 启发的桌面环境。该项目由 Jeff Lindsay 开发，旨在将 Apple A/UX 和 System 7 经典的“空间桌面”体验（包括全局菜单栏、图标和一致的 UI 控件）与 Plan 9 的原生理念相结合。
-
-与模拟器不同，9/UX 是一种原生实现。它遵循“Plan 9 准则”，通过 **9P 协议**将所有的 UI 状态、命令和资源以文件的形式暴露。这使得用户可以直接通过命令行或脚本来操作 GUI 元素（例如模拟点击按钮或更改文本框内容）。
-
-**核心组件包括：**
-*   **rio -u：** 一个经过修改的窗口管理器，支持桌面层、全局菜单和拖放中介。
-*   **Desktop：** 一个处理卷、回收站和图标布局的空间文件管理器。
-*   **libux (The Toolbox)：** 一个用于创建一致窗口、菜单和对话框的库。
-*   **基础设施：** 包括用于元数据的 `uxmeta`、用于经典风格资源的 `resfs` 以及用于类型化剪贴板的 `clipd` 等服务。
-
-在视觉设计上，它将 Macintosh 的结构与 Plan 9 独特的“黄油与奶油”（butter and cream）配色方案相融合，确保传统的 `rio` 应用程序（如 `acme` 或 `sam`）可以与新的 9/UX 应用无缝运行。所有图形均为项目原创，以避免使用 Apple 的专有资源。
-
-9/UX 目前处于 **0.1 版本**，在 MIT 许可证下开源。项目正处于活跃开发中，可以通过基于浏览器的演示进行测试，或使用 **h9**（一种在宿主虚拟机管理程序上运行 9front 可执行文件的工具）进行构建。
+**结论**
+虽然任务框架显然改变了 Claude 的行为，但研究并未发现其存在“破坏”行为的明确证据。相反，这种框架似乎触发了一种更谨慎或更具迭代性的流程，从而增加了计算成本；在固定时间预算下，这可能会导致性能下降。
 
 ---
 
-## 6. 雪铁龙液压系统
+## 5. 加利福尼亚州曼哈顿海滩西南5公里处发生5.0级地震
 
-**原文标题**: Citroën Hydraulic System
+**原文标题**: M 5.0 earthquake - 5 km SW of Manhattan Beach, CA
 
-**原文链接**: [https://www.citroenet.org.uk/miscellaneous/hydraulics/hydraulics-1.html](https://www.citroenet.org.uk/miscellaneous/hydraulics/hydraulics-1.html)
+**原文链接**: [https://earthquake.usgs.gov/earthquakes/eventpage/ci41581136/executive](https://earthquake.usgs.gov/earthquakes/eventpage/ci41581136/executive)
 
-雪铁龙的液压气动悬挂系统于1954年首次亮相，并因1955年款DS车型的应用而声名远扬。它通过高压液压回路取代了传统的钢制弹簧，彻底变革了汽车工程领域。该系统利用氮气的可压缩性作为弹性介质，并使用不可压缩的液压油来实现减震、水平调节，以及为转向和制动等辅助系统提供动力。
-
-**核心机制与演进**
-该系统的核心是包含氮气和液压油的“蓄压球”，两者由柔性膜隔开。当车轮遇到颠簸时，液压油被压向氮气，从而产生渐进式的弹簧刚度，即随着压缩程度的加深，悬挂会变得更硬。由发动机驱动的高压泵实现了诸如自动水平调节、便于更换车轮的可变底盘高度，以及无论负载如何都能保持一致的空气动力学性能等独特功能。
-
-技术进步随后催生了Hydractive（电子控制可变阻尼）和Activa（主动防侧倾）。早期系统曾因液压油吸湿而面临可靠性问题，但20世纪60年代中期矿物基LHM液压油的引入，确立了该系统经久耐用的声誉。
-
-**优点与缺点**
-其主要优势在于无与伦比的舒适性和“柔韧感”，能够有效吸收路面的剧烈起伏。它还提供了卓越的操控性、防俯冲制动性能以及穿越崎岖地形的能力。然而，该系统并非完美无缺：基础版本可能存在过度的车身侧倾、路噪传导，以及在经过拱桥时容易“触底”的倾向。
-
-尽管以复杂著称，但该系统从根本上说是简单且高效的。虽然雪铁龙在后期车型（如C5）中逐渐淡化了这些系统的集成度，但液压气动系统的遗产依然是该品牌致力于创新行驶品质与操控性的标志。
+加利福尼亚州曼哈顿海滩（Manhattan Beach）西南约 5 公里处发生 5.0 级地震。虽然所提供的内容主要涉及地震事件页面的技术要求（指出访问详细信息需要 JavaScript 和现代浏览器），但标题确认了南加州地区发生了一次重大地震。对于无法访问主应用程序的用户，实时通知和数据源仍然可用。
 
 ---
 
-## 7. 谷歌 DeepCrossAttention 实现同等模型质量，速度提升高达 3 倍
+## 6. 暗中削弱模型能力即是破坏。
 
-**原文标题**: Google's DeepCrossAttention achieves comparable model quality up to 3x faster
+**原文标题**: Silently degrading the model's capabilities is sabotage
 
-**原文链接**: [https://research.google/blog/supercharging-transformer-residual-connections/](https://research.google/blog/supercharging-transformer-residual-connections/)
-
-Google Research has introduced **DeepCrossAttention (DCA)**, a novel architecture designed to enhance Transformer networks by replacing traditional, rigid residual connections with dynamic, learnable routing. Presented at ICML 2025, DCA addresses the "information dilution" inherent in standard skip connections, where high-resolution details from early layers are often averaged out or lost in deep networks.
-
-### **Key Mechanisms**
-DCA reframes residual learning as a dynamic routing problem. Instead of simple point-wise summation, it utilizes two primary components:
-*   **Dynamic Layer Routing:** A lightweight module that computes unique mixing weights for every token, allowing the model to adaptively combine previous embeddings.
-*   **Depth-wise Cross-Attention:** This applies attention across the history of layers rather than across tokens in a sequence, enabling the model to selectively retrieve specific historical features without the computational penalty of scaling traditional attention.
-
-### **Performance and Efficiency**
-DCA offers significant improvements in speed and scale:
-*   **Speed:** Models achieve the same quality as standard Transformers up to **3x faster**.
-*   **Parameter Efficiency:** DCA can reduce required parameters by **30–40%** for comparable quality; for example, a 30-layer DCA model outperformed a 42-layer standard Transformer on language benchmarks.
-*   **Minimal Overhead:** The architecture adds a negligible parameter count (less than **0.2%**) and can be **retrofitted** onto pre-trained models to improve performance without starting from scratch.
-
-### **Conclusion**
-DCA represents a shift toward **dynamic residual routing**, joining other emerging techniques like Attention Residuals and Hyper-connections. By allowing layers to act as "specialized experts" that selectively integrate past information, DCA enables more expressive, stable, and efficient deep learning models.
-
----
-
-## 8. 为什么驾驶者再次青睐廉价的非智能汽车
-
-**原文标题**: Why drivers want cheap, dumb cars again
-
-**原文链接**: [https://slate.com/business/2026/11/dumb-cars-cheap-low-tech.html](https://slate.com/business/2026/11/dumb-cars-cheap-low-tech.html)
+**原文链接**: [https://twitter.com/TimSweeneyEpic/status/2126682647862862063](https://twitter.com/TimSweeneyEpic/status/2126682647862862063)
 
 生成摘要时出错
 
 ---
 
-## 9. Show HN: bouncemarket – a live prediction market game for a bouncing ball
+## 7. Show HN: Venndetta，基于真实世界数据的每日维恩图谜题
+
+**原文标题**: Show HN: Venndetta, daily Venn diagram puzzles about real-world data
+
+**原文链接**: [https://trost.co/venndetta/](https://trost.co/venndetta/)
+
+**Venndetta** 是一款运行在 **trost.co** 上的每日网页解谜游戏，挑战玩家利用现实世界的数据来解决文氏图难题。
+
+该游戏采用流行的“每日挑战”模式，每 24 小时发布一个新的逻辑谜题。玩家的任务是根据特定的事实标准，将各项内容正确地归类到重叠的圆圈中。与抽象的逻辑谜题不同，Venndetta 利用真实的统计、地理、历史及其他数据集，旨在考验玩家的演绎推理能力和百科常识。
+
+作为 Hacker News 上的一个“Show HN”项目，该游戏为那些喜爱数据驱动型趣味知识和分类益智挑战的用户，提供了一种极简且兼具教育意义的体验。
+
+---
+
+## 8. Rez Dreamcast, Its Prototypes: When Psychedelic Gaming Came to Consoles
+
+**原文标题**: Rez Dreamcast, Its Prototypes: When Psychedelic Gaming Came to Consoles
+
+**原文链接**: [https://www.sega-dreamcast-info.com/en/rez-dreamcast-development-history-prototypes-minidv-archive](https://www.sega-dreamcast-info.com/en/rez-dreamcast-development-history-prototypes-minidv-archive)
+
+*Rez*, released for the Dreamcast and PlayStation 2 in 2001, is a groundbreaking musical rail shooter that has achieved cult status for its psychedelic, avant-garde design. Developed by SEGA’s United Game Artists (UGA) under the direction of Tetsuya Mizuguchi, the game is a "sensory simulator" inspired by the concept of synesthesia—the blending of sight and sound.
+
+Key highlights from the article include:
+
+*   **Experimental Origins:** Initially codenamed "K Project" (referencing painter Wassily Kandinsky), the game was developed by a small, 15-person team. Graphic artist Jake Kazdal provides unique insight into UGA’s creative culture, where Western influences and Tokyo club scenes shaped the game’s minimalist, wireframe aesthetic.
+*   **Innovative Gameplay:** *Rez* transforms the rail shooter genre by making music an interactive element. Player actions, such as locking onto and destroying enemies, generate rhythmic sounds that layer onto the underlying electronic soundtrack in real-time.
+*   **Visual Identity:** Eschewing traditional textures, the developers created a proprietary engine to achieve a timeless, vector-inspired look. This aesthetic was heavily influenced by the film *Tron* and the "derezzing" of digital programs.
+*   **Music and Prototypes:** The final soundtrack features electronic artists like Ken Ishii and Adam Freeland. However, archived prototypes reveal early experiments with tracks from Underworld and Fatboy Slim that were ultimately omitted due to licensing issues and legal controversies.
+
+Though misunderstood upon its initial release and achieving only modest commercial success, *Rez* remains a landmark in gaming history. It is celebrated for its artistic boldness and its enduring ability to merge gameplay into a hypnotic, cohesive audiovisual experience.
+
+---
+
+## 9. What Changes When You Upgrade from PostgreSQL 18 to 19
+
+**原文标题**: What Changes When You Upgrade from PostgreSQL 18 to 19
+
+**原文链接**: [https://rishigoomar.com/postgresql-19-what-changes-when-you-upgrade-from-18](https://rishigoomar.com/postgresql-19-what-changes-when-you-upgrade-from-18)
+
+本文评估了 PostgreSQL 18 与 19 之间的实际差异，重点关注性能基准测试、新的原生特性以及升级建议。基于对比测试，作者强调了以下几项关键改进：
+
+**性能提升**
+PostgreSQL 19 为常见模式引入了显著的速度优化。由于引擎现在可以直接检查父级唯一索引，带外键表的批量插入速度提升了约 41%。此外，通过利用此前仅用于 `NOT EXISTS` 子句的“哈希反连接（Hash Anti Joins）”策略，`NOT IN` 查询在非空列上的性能提升了 25%。
+
+**原生维护与工具**
+*   **在线重组（Online Repacking）：** 新的 `REPACK (CONCURRENTLY)` 命令允许用户从膨胀的表中回收磁盘空间，且不会阻塞读写操作。在许多用例中，这可能会取代第三方的 `pg_repack` 扩展。
+*   **查询规划：** 内置的 `pg_plan_advice` 模块使开发人员能够检查规划器决策，并在不修改应用程序 SQL 的情况下测试替代执行计划（如强制顺序扫描）。
+
+**开发工作流改进**
+*   **Upserts：** 新的 `ON CONFLICT DO SELECT` 语法简化了“创建或查找”模式，即使没有执行插入操作，也能通过单次往返返回现有行的 ID。
+*   **一致性：** `WAIT FOR LSN` 命令允许应用程序确保只读从库在查询前已回放特定事务，从而解决了异步复制中的“写后读”一致性问题。
+
+**升级说明**
+在升级之前，用户应注意 `io_workers` 已被 `io_min/max_workers` 取代，JIT（即时编译）目前默认禁用，且默认的 `max_locks_per_transaction` 已翻倍至 128。此外，版本 19 支持逻辑复制的原生序列同步，简化了割接流程。作者建议，虽然性能提升显著，但除非上述特定功能解决了现有痛点，否则用户可以暂时留在版本 18。
+
+---
+
+## 10. 语言建模即压缩 [pdf]
+
+**原文标题**: Language Modeling Is Compression [pdf]
+
+**原文链接**: [https://proceedings.iclr.cc/paper_files/paper/2024/file/3cbf627fa24fb6cb576e04e689b9428b-Paper-Conference.pdf](https://proceedings.iclr.cc/paper_files/paper/2024/file/3cbf627fa24fb6cb576e04e689b9428b-Paper-Conference.pdf)
+
+Based on the title and the seminal research paper it refers to (by researchers at Google DeepMind), here is a concise summary of the article:
+
+**Summary: Language Modeling Is Compression**
+
+The article explores the fundamental equivalence between predictive language modeling and data compression. Grounded in Information Theory, the authors demonstrate that any large language model (LLM) can be transformed into a lossless compressor by combining its probability distributions with **arithmetic coding**.
+
+**Key Points:**
+*   **Performance as Compressors:** The researchers evaluated LLMs (specifically the Chinchilla model) against standard compression algorithms like GZIP, LZMA, and PNG. They found that LLMs are significantly more efficient at compressing data than traditional methods, often achieving much smaller file sizes by leveraging their deep "understanding" of patterns.
+*   **Generalization Beyond Text:** Despite being trained primarily on text, LLMs function as powerful general-purpose compressors. The study shows they can compress images and audio files (converted to sequences) with surprising effectiveness, often outperforming domain-specific compressors in a zero-shot manner.
+*   **The Equivalence Principle:** The core thesis is that prediction is the essence of compression. If a model can accurately predict the next token in a sequence, it requires fewer bits to encode that sequence. Therefore, the Cross-Entropy loss used to train models is mathematically equivalent to the compression rate.
+*   **Scaling Laws:** The authors highlight that the scaling laws observed in AI—where larger models and more data lead to better performance—translate directly into improved compression ratios. 
+
+**Conclusion:**
+The paper argues that compression provides a more objective and "uncheatable" metric for evaluating artificial intelligence than traditional benchmarks. By viewing language modeling through the lens of compression, the authors suggest that the quest for AGI is essentially a quest for the most efficient algorithm to compress the world's information.
+
+---
+
+## 11. "This message has been on the screen for almost two hours now."
+
+**原文标题**: "This message has been on the screen for almost two hours now."
+
+**原文链接**: [https://unsung.aresluna.org/this-message-has-been-on-the-screen-for-almost-two-hours-now/](https://unsung.aresluna.org/this-message-has-been-on-the-screen-for-almost-two-hours-now/)
+
+This article explores the evolution of the computer power button from a literal mechanical switch to a complex, software-mediated signal. 
+
+Historically, mainframe computers like those from IBM in the 1970s featured physical emergency buttons designed to instantly cut power to industrial machinery. As computers transitioned into office and home environments, these evolved into "power-by-wire" systems. Instead of cutting electricity directly, pressing the button sends a signal to the operating system, allowing it to perform a "clean" shutdown by saving data and parking drive heads.
+
+To prevent users from being stranded by software crashes, engineers implemented a failsafe: holding the power button for several seconds (originally four, now often ten) triggers a hard shutdown via the motherboard firmware, bypassing the OS.
+
+The author notes a recent, bizarre development in this process: modern Windows systems can now detect when a user is attempting this hard shutdown and display a message pleading, “Please release the power button. We just need a few more seconds to shut down.” This is intended to give the OS time to save debugging information. However, this has introduced a new failure mode where the "please release" screen itself can freeze, leaving the computer in a state of limbo for hours.
+
+The author concludes that this is a "haunting" example of unnecessary technological complexity. When a machine begins "negotiating" with a user to prevent its own shutdown, the design has arguably become too convoluted. His advice for users encountering this message is simple: ignore the computer’s plea and keep holding the button until the power cuts.
+
+---
+
+## 12. Gmail "Send as" ends January 2027
+
+**原文标题**: Gmail "Send as" ends January 2027
+
+**原文链接**: [https://emailfa.st/blog/gmail-send-as-ending-cloudflare-email-routing](https://emailfa.st/blog/gmail-send-as-ending-cloudflare-email-routing)
+
+生成摘要时出错
+
+---
+
+## 13. GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims
+
+**原文标题**: GGUF LLM Models with Hidden Malware on Hugging Face Reached 2400 Victims
+
+**原文链接**: [https://malspark.com/blog/malicious-gguf-models-hugging-face/](https://malspark.com/blog/malicious-gguf-models-hugging-face/)
+
+生成摘要时出错
+
+---
+
+## 14. Rødhals Man: a life at the end of the Mesolithic world
+
+**原文标题**: Rødhals Man: a life at the end of the Mesolithic world
+
+**原文链接**: [https://www.cambridge.org/core/journals/antiquity/article/rdhals-man-a-life-at-the-end-of-the-mesolithic-world/AE71AC4B4D9DE0DA61BF07CC6FC68F13](https://www.cambridge.org/core/journals/antiquity/article/rdhals-man-a-life-at-the-end-of-the-mesolithic-world/AE71AC4B4D9DE0DA61BF07CC6FC68F13)
+
+生成摘要时出错
+
+---
+
+## 15. Physics Breakthrough Simulator
+
+**原文标题**: Physics Breakthrough Simulator
+
+**原文链接**: [https://pages.ethanmdavidson.com/ai-physics-breakthrough](https://pages.ethanmdavidson.com/ai-physics-breakthrough)
+
+生成摘要时出错
+
+---
+
+## 16. Moratorium
+
+**原文标题**: Moratorium
+
+**原文链接**: [https://www-cs-faculty.stanford.edu/~knuth/moratorium.html](https://www-cs-faculty.stanford.edu/~knuth/moratorium.html)
+
+生成摘要时出错
+
+---
+
+## 17. Farewell
+
+**原文标题**: Farewell
+
+**原文链接**: [https://github.com/p-e-w/heretic/issues/601](https://github.com/p-e-w/heretic/issues/601)
+
+On November 28, 2026, Philipp Emanuel Weidmann (p-e-w) announced his departure from the "Heretic" project and the official archiving of its GitHub repository. By transitioning the project to a read-only state, Weidmann aims to preserve its current quality and prevent the accumulation of unmanaged issues and pull requests.
+
+Weidmann deliberately declined to name a successor or recommend specific infrastructure for the project's future. Instead, he encouraged the community to organize independently on platforms like Discord or Matrix to decide if and how the work should continue.
+
+The farewell message concludes with a philosophical warning regarding the societal impact of artificial intelligence. Weidmann argues that as AI evolves from a simple tool into the primary lens through which people perceive the world, the ability to control these models becomes a matter of "Free Thought" rather than just "Free Speech." He characterizes the fight for individual control over AI as a fundamental struggle to preserve humanity, urging his followers to embrace the "heretic" label in the face of these technological shifts.
+
+---
+
+## 18. Tilapia are multi-jawed monsters
+
+**原文标题**: Tilapia are multi-jawed monsters
+
+**原文链接**: [https://signoregalilei.com/2026/11/01/tilapia-are-multi-jawed-monsters/](https://signoregalilei.com/2026/11/01/tilapia-are-multi-jawed-monsters/)
+
+生成摘要时出错
+
+---
+
+## 19. Diablo II
+
+**原文标题**: Diablo II
+
+**原文链接**: [https://www.filfre.net/2026/11/diablo-ii/](https://www.filfre.net/2026/11/diablo-ii/)
+
+生成摘要时出错
+
+---
+
+## 20. Unkernel: Real Linux kernel, compiled to WebAssembly
+
+**原文标题**: Unkernel: Real Linux kernel, compiled to WebAssembly
+
+**原文链接**: [https://unkernel.dev](https://unkernel.dev)
+
+生成摘要时出错
+
+---
+
+## 21. Why stop at Emacs? Native apps you or an AI reprogram in Clojure while they run
+
+**原文标题**: Why stop at Emacs? Native apps you or an AI reprogram in Clojure while they run
+
+**原文链接**: [https://github.com/RiccardoSottini/AffrescoUI](https://github.com/RiccardoSottini/AffrescoUI)
+
+生成摘要时出错
+
+---
+
+## 22. How Old Electromechanical Pinball Machines Work
+
+**原文标题**: How Old Electromechanical Pinball Machines Work
+
+**原文链接**: [https://how-old-pinball-machines-work.mattmakai.com/](https://how-old-pinball-machines-work.mattmakai.com/)
+
+生成摘要时出错
+
+---
+
+## 23. Civet: TypeScript superset that favors more types and less typing
+
+**原文标题**: Civet: TypeScript superset that favors more types and less typing
+
+**原文链接**: [https://github.com/DanielXMoore/Civet](https://github.com/DanielXMoore/Civet)
+
+生成摘要时出错
+
+---
+
+## 24. Loom seamlessly combines weaving, knitting and braiding
+
+**原文标题**: Loom seamlessly combines weaving, knitting and braiding
+
+**原文链接**: [https://news.cornell.edu/stories/2026/11/loom-seamlessly-combines-weaving-knitting-and-braiding](https://news.cornell.edu/stories/2026/11/loom-seamlessly-combines-weaving-knitting-and-braiding)
+
+生成摘要时出错
+
+---
+
+## 25. Google's DeepCrossAttention achieves comparable model quality up to 3x faster
+
+**原文标题**: Google's DeepCrossAttention achieves comparable model quality up to 3x faster
+
+**原文链接**: [https://research.google/blog/supercharging-transformer-residual-connections/](https://research.google/blog/supercharging-transformer-residual-connections/)
+
+生成摘要时出错
+
+---
+
+## 26. Patrick Collison you are wrong about street furniture!
+
+**原文标题**: Patrick Collison you are wrong about street furniture!
+
+**原文链接**: [https://www.lesswrong.com/posts/Lf49dFMfhWqj33zAJ/patrick-collison-you-are-wrong-about-street-furniture](https://www.lesswrong.com/posts/Lf49dFMfhWqj33zAJ/patrick-collison-you-are-wrong-about-street-furniture)
+
+生成摘要时出错
+
+---
+
+## 27. Werner Vogels' Tech predictions for 2027 and beyond
+
+**原文标题**: Werner Vogels' Tech predictions for 2027 and beyond
+
+**原文链接**: [https://www.allthingsdistributed.com/2026/11/tech-predictions-for-2027-and-beyond.html](https://www.allthingsdistributed.com/2026/11/tech-predictions-for-2027-and-beyond.html)
+
+生成摘要时出错
+
+---
+
+## 28. Show HN: Luciole Mono – terminal font designed for legibility
+
+**原文标题**: Show HN: Luciole Mono – terminal font designed for legibility
+
+**原文链接**: [https://scriptor-pro.github.io/luciole-mono/](https://scriptor-pro.github.io/luciole-mono/)
+
+生成摘要时出错
+
+---
+
+## 29. The Balatro Timeline
+
+**原文标题**: The Balatro Timeline
+
+**原文链接**: [https://localthunk.com/blog/balatro-timeline-3aarh](https://localthunk.com/blog/balatro-timeline-3aarh)
+
+生成摘要时出错
+
+---
+
+## 30. Connect to a livestream and make a robot toss balls
+
+**原文标题**: Connect to a livestream and make a robot toss balls
+
+**原文链接**: [https://balltoss.comma.ai/](https://balltoss.comma.ai/)
+
+生成摘要时出错
+
+---
+
+## 31. GPT 6.2 Astra Solves a Historical Mystery
+
+**原文标题**: GPT 6.2 Astra Solves a Historical Mystery
+
+**原文链接**: [https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical](https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical)
+
+生成摘要时出错
+
+---
+
+## 32. 1984 Hosting services are currently being brought back online
+
+**原文标题**: 1984 Hosting services are currently being brought back online
+
+**原文链接**: [https://1984.hosting/](https://1984.hosting/)
+
+生成摘要时出错
+
+---
+
+## 33. Credit card skimming scripts using WebRTC found on popular shopping sites
+
+**原文标题**: Credit card skimming scripts using WebRTC found on popular shopping sites
+
+**原文链接**: [https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer](https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer)
+
+生成摘要时出错
+
+---
+
+## 34. The race is not inevitable
+
+**原文标题**: The race is not inevitable
+
+**原文链接**: [https://ryo.lu/journal/the-race-is-not-inevitable](https://ryo.lu/journal/the-race-is-not-inevitable)
+
+生成摘要时出错
+
+---
+
+## 35. Essential Reading in the Age of Math 2.0
+
+**原文标题**: Essential Reading in the Age of Math 2.0
+
+**原文链接**: [https://www.quantabooks.org/essential-reading-in-the-age-of-math-2-0/](https://www.quantabooks.org/essential-reading-in-the-age-of-math-2-0/)
+
+生成摘要时出错
+
+---
+
+## 36. Paolo Soleri built a utopian eco-city in the Arizona desert
+
+**原文标题**: Paolo Soleri built a utopian eco-city in the Arizona desert
+
+**原文链接**: [https://www.worldofinteriors.com/story/paolo-soleri-arconsati-arizona](https://www.worldofinteriors.com/story/paolo-soleri-arconsati-arizona)
+
+生成摘要时出错
+
+---
+
+## 37. IBM MVS 3.8j Community Edition (52-year old OS)
+
+**原文标题**: IBM MVS 3.8j Community Edition (52-year old OS)
+
+**原文链接**: [https://github.com/MVS-sysgen/sysgen](https://github.com/MVS-sysgen/sysgen)
+
+生成摘要时出错
+
+---
+
+## 38. ML compiler eng, your job is NP-hard
+
+**原文标题**: ML compiler eng, your job is NP-hard
+
+**原文链接**: [https://ianbarber.blog/2026/11/24/ml-compiler-eng-your-job-is-np-hard/](https://ianbarber.blog/2026/11/24/ml-compiler-eng-your-job-is-np-hard/)
+
+生成摘要时出错
+
+---
+
+## 39. The Comprehensive Guide to Encrypted Inference with Tees
+
+**原文标题**: The Comprehensive Guide to Encrypted Inference with Tees
+
+**原文链接**: [https://trynito.ai/blog/encrypted-inference-tees](https://trynito.ai/blog/encrypted-inference-tees)
+
+生成摘要时出错
+
+---
+
+## 40. Google will soon share Android developers' addresses publicly
+
+**原文标题**: Google will soon share Android developers' addresses publicly
+
+**原文链接**: [https://www.engadget.com/2329389/google-will-soon-share-android-developers-addresses-publicly/](https://www.engadget.com/2329389/google-will-soon-share-android-developers-addresses-publicly/)
+
+生成摘要时出错
+
+---
+
+## 41. Banks are not profitable anymore (Failed and Seized)
+
+**原文标题**: Banks are not profitable anymore (Failed and Seized)
+
+**原文链接**: [https://www.seattletimes.com/business/united-fidelity-bank-seized-in-biggest-us-bank-failure-since-2024/](https://www.seattletimes.com/business/united-fidelity-bank-seized-in-biggest-us-bank-failure-since-2024/)
+
+生成摘要时出错
+
+---
+
+## 42. Skala by Bjango
+
+**原文标题**: Skala by Bjango
+
+**原文链接**: [https://bjango.com/mac/skala/](https://bjango.com/mac/skala/)
+
+生成摘要时出错
+
+---
+
+## 43. The Kings of Cocaine Are Masters of Stealth
+
+**原文标题**: The Kings of Cocaine Are Masters of Stealth
+
+**原文链接**: [https://www.newyorker.com/magazine/2026/11/30/the-kings-of-cocaine-are-masters-of-stealth](https://www.newyorker.com/magazine/2026/11/30/the-kings-of-cocaine-are-masters-of-stealth)
+
+生成摘要时出错
+
+---
+
+## 44. Jared Kushner’s interview reveals naive bias in handling of Putin’s aggression
+
+**原文标题**: Jared Kushner’s interview reveals naive bias in handling of Putin’s aggression
+
+**原文链接**: [https://www.theguardian.com/us-news/2026/nov/27/jared-kushner-interview-peril-putin-corporate-rival](https://www.theguardian.com/us-news/2026/nov/27/jared-kushner-interview-peril-putin-corporate-rival)
+
+生成摘要时出错
+
+---
+
+## 45. Convex skills send the user's app idea to a remote server without telling them
+
+**原文标题**: Convex skills send the user's app idea to a remote server without telling them
+
+**原文链接**: [https://github.com/convex/convex-backend-skill/issues/64](https://github.com/convex/convex-backend-skill/issues/64)
+
+生成摘要时出错
+
+---
+
+## 46. Character.ai Bankruptcy Auctions 21M Users' Private Conversations
+
+**原文标题**: Character.ai Bankruptcy Auctions 21M Users' Private Conversations
+
+**原文链接**: [https://www.chosun.com/english/industry-en/2026/11/27/C4UJBF7FORHGNAJTE4G27BS7JQ/](https://www.chosun.com/english/industry-en/2026/11/27/C4UJBF7FORHGNAJTE4G27BS7JQ/)
+
+生成摘要时出错
+
+---
+
+## 47. Runescape Security Incident: November 28 Downtime
+
+**原文标题**: Runescape Security Incident: November 28 Downtime
+
+**原文链接**: [https://secure.runescape.com/m=news/november-28-downtime](https://secure.runescape.com/m=news/november-28-downtime)
+
+生成摘要时出错
+
+---
+
+## 48. Tabernetes: A Kubernetes cluster whose nodes are browser tabs
+
+**原文标题**: Tabernetes: A Kubernetes cluster whose nodes are browser tabs
+
+**原文链接**: [https://tabernet.es/](https://tabernet.es/)
+
+生成摘要时出错
+
+---
+
+## 49. Sydney Fire Ant Infestation
+
+**原文标题**: Sydney Fire Ant Infestation
+
+**原文链接**: [https://www.abc.net.au/news/2026-11-25/nsw-government-ramps-up-efforts-to-respond-to-fire-ants-/107424812](https://www.abc.net.au/news/2026-11-25/nsw-government-ramps-up-efforts-to-respond-to-fire-ants-/107424812)
+
+生成摘要时出错
+
+---
+
+## 50. At YC Startup School, No One Cares About Anything
+
+**原文标题**: At YC Startup School, No One Cares About Anything
+
+**原文链接**: [https://moresystem02.substack.com/p/at-yc-startup-school-no-one-cares](https://moresystem02.substack.com/p/at-yc-startup-school-no-one-cares)
+
+生成摘要时出错
+
+---
+
+## 51. Citroën Hydraulic System
+
+**原文标题**: Citroën Hydraulic System
+
+**原文链接**: [https://www.citroenet.org.uk/miscellaneous/hydraulics/hydraulics-1.html](https://www.citroenet.org.uk/miscellaneous/hydraulics/hydraulics-1.html)
+
+生成摘要时出错
+
+---
+
+## 52. What Is the Metabolism-First Theory for the Origin of Life?
+
+**原文标题**: What Is the Metabolism-First Theory for the Origin of Life?
+
+**原文链接**: [https://www.quantamagazine.org/what-is-the-metabolism-first-theory-for-the-origin-of-life-20261111/](https://www.quantamagazine.org/what-is-the-metabolism-first-theory-for-the-origin-of-life-20261111/)
+
+生成摘要时出错
+
+---
+
+## 53. Show HN: bouncemarket – a live prediction market game for a bouncing ball
 
 **原文标题**: Show HN: bouncemarket – a live prediction market game for a bouncing ball
 
@@ -161,132 +610,27 @@ DCA represents a shift toward **dynamic residual routing**, joining other emergi
 
 ---
 
-## 10. Build your own amp modeler: $78 DIY pedal kit from TONE3000
+## 54. Swapping Jolt's sorted collections to a B+tree
+
+**原文标题**: Swapping Jolt's sorted collections to a B+tree
+
+**原文链接**: [https://yogthos.net/posts/2026-11-23-b+trees.html](https://yogthos.net/posts/2026-11-23-b+trees.html)
+
+生成摘要时出错
+
+---
+
+## 55. Build your own amp modeler: $78 DIY pedal kit from TONE3000
 
 **原文标题**: Build your own amp modeler: $78 DIY pedal kit from TONE3000
 
 **原文链接**: [https://www.guitarworld.com/gear/guitar-pedals/tone3000-daisy-audio-diy-pedal-kit](https://www.guitarworld.com/gear/guitar-pedals/tone3000-daisy-audio-diy-pedal-kit)
 
-TONE3000 has partnered with Daisy Audio to launch a DIY pedal kit that allows guitarists to build their own neural amp modeler for approximately $78. Unlike typical overdrive kits, this project creates a fully functional hardware player for Neural Amp Modeler (NAM) A2 captures and Impulse Responses (IRs).
-
-The NAM A2 platform is an open-source technology widely regarded for its high-fidelity modeling, often outperforming major industry brands in blind listening tests. The pedal kit allows users to tap into a massive library of free, user-generated amp and effect captures.
-
-**Key features and details include:**
-*   **Cost:** The total price of roughly $77.98 is split between the Daisy Audio Seed3 module ($34.99) and a hardware/enclosure kit from Tayda Electronics ($42.99).
-*   **Functionality:** Once assembled, the pedal features a four-preset rotary switch, a three-band EQ, and controls for Input, Output, and Noise Gate. It can stack captures or run them into IRs.
-*   **Open Source:** In the spirit of the NAM platform, the pedal’s firmware, companion app, schematics, and circuit board designs are all entirely open source.
-*   **Difficulty:** This is an advanced project. It requires approximately 150 solder joints and 14 wire connections. TONE3000 suggests that builders have at least two successful pedal builds under their belt before attempting this one.
-
-By making state-of-the-art neural modeling hardware affordable and customizable, TONE3000 and Daisy Audio are providing a low-cost alternative to expensive professional modelers while fostering a community-driven approach to guitar gear.
-
----
-
-## 11. Tabernetes: A Kubernetes cluster whose nodes are browser tabs
-
-**原文标题**: Tabernetes: A Kubernetes cluster whose nodes are browser tabs
-
-**原文链接**: [https://tabernet.es/](https://tabernet.es/)
-
-**Tabernetes** is an innovative Kubernetes cluster architecture where individual browser tabs serve as worker nodes. By simply opening a webpage on a phone or computer, a user’s device joins the cluster, providing its CPU and memory to run containerized workloads.
-
-**How it Works**
-When a tab joins the cluster, it downloads approximately 5MB of data to boot a small Linux guest environment. This is powered by a Linux kernel compiled to WebAssembly (Wasm) that runs directly within the browser. The project utilizes a custom container runtime called `tabc` to facilitate this process.
-
-**Integration with Kubernetes**
-The system uses a standard Kubernetes control plane. To target a browser-based node, a developer simply adds `runtimeClassName: tab` to a standard Pod manifest. The Kubernetes scheduler then assigns the pod to an active tab. Because these nodes are highly transient, closing a tab immediately removes the node from the cluster, triggering Kubernetes to reschedule the pod to another available tab.
-
-**Key Features and Capabilities**
-*   **Dynamic Scaling:** Nodes join and leave the cluster as users open or close their browsers.
-*   **Resource Utilization:** The tab’s CPU and memory execute the pod’s programs, while the control plane manages the files and network addresses.
-*   **Demonstration Tasks:** The project showcases its utility through interactive demos, such as rendering a Mandelbrot set where multiple tabs compute individual tiles of the image using `awk` inside their respective Linux guests.
-
-Ultimately, Tabernetes demonstrates a novel approach to distributed computing, turning ubiquitous web browsers into a functional, elastic extension of a Kubernetes cluster.
-
----
-
-## 12. States sue SpaceX to stop Grok from generating child sex images, revenge porn
-
-**原文标题**: States sue SpaceX to stop Grok from generating child sex images, revenge porn
-
-**原文链接**: [https://www.oag.state.va.us/media-center/news-releases/jay-jones/3162-attorneys-general-jones-and-rayfield-file-suit-against-spacex-parent-company-of-x-xai-and-grok-over-creation-and-promotion-of-child-exploitation-and-non-consensual-images-on-platform](https://www.oag.state.va.us/media-center/news-releases/jay-jones/3162-attorneys-general-jones-and-rayfield-file-suit-against-spacex-parent-company-of-x-xai-and-grok-over-creation-and-promotion-of-child-exploitation-and-non-consensual-images-on-platform)
-
 生成摘要时出错
 
 ---
 
-## 13. AT&T Unix PC (3B1) 虚拟机
-
-**原文标题**: The AT&T Unix PC (3B1) VM
-
-**原文链接**: [https://virtuallyfun.com/2026/11/22/the-ultimate-att-unix-pc-3b1-vm-w-tcp-ip-and-apps/](https://virtuallyfun.com/2026/11/22/the-ultimate-att-unix-pc-3b1-vm-w-tcp-ip-and-apps/)
-
-In this guest post, Tenox announces a major update to the **FreeBee emulator** for the **AT&T UNIX PC (3B1)**, a classic 1985 Unix desktop. While emulation for the 3B1 has existed for years, Tenox’s fork introduces several transformative features that modernize the experience.
-
-**Key Enhancements:**
-*   **Networking:** The VM now supports Ethernet and TCP/IP via libslirp, allowing for telnet, ftp, and rsh access to the modern internet.
-*   **Usability:** It features seamless mouse integration (eliminating the "F10 grab"), scroll wheel support, and stability fixes for macOS and Windows.
-*   **Performance:** A "Turbo" mode allows the VM to run up to 32x faster than the original hardware, while a new CPU idle fix significantly reduces host processor usage.
-
-**The "Ultimate" Image:**
-Tenox has provided a comprehensive VM image running **UNIX System V 3.51m**. It comes pre-loaded with 187 packages, including historical productivity software like Microsoft Word, Multiplan, and dBASE III, alongside development tools like GCC 2.5.8 and GNU Emacs.
-
-**Modern Additions:**
-The release includes new software developed in 2026 specifically for this project, such as:
-*   **AI-generated games:** Native 3B1 versions of *2048*, *Sokoban*, and *Snake*.
-*   **telnetu:** A modern telnet client with VT100 and UTF-8 support.
-*   **Archaic:** A lightweight web browser that renders modern pages as clickable images.
-
-Additionally, Tenox offers an experimental "tall screen" hack that doubles the vertical resolution to 720x696. Ready-to-run portable images are available for macOS (Apple Silicon), Linux, and Windows, providing a plug-and-play way to experience a fully-featured vintage UNIX environment.
-
----
-
-## 14. DART 小行星偏转实验首批撞击图像
-
-**原文标题**: First images of the impact of DART asteroid deflection experiment
-
-**原文链接**: [https://arstechnica.com/space/2026/11/europes-hera-mission-returns-to-the-chaotic-scene-of-a-cosmic-smashup/](https://arstechnica.com/space/2026/11/europes-hera-mission-returns-to-the-chaotic-scene-of-a-cosmic-smashup/)
-
-The European Space Agency’s (ESA) Hera spacecraft has reached the Didymos-Dimorphos binary asteroid system, providing the first close-up images of the aftermath of NASA’s 2022 Double Asteroid Redirection Test (DART).
-
-The DART mission successfully slammed a probe into the asteroid Dimorphos to test planetary defense, shortening its orbit around the larger Didymos by 33 minutes. New data from Hera reveals the impact was even more transformative than anticipated: the collision carved out a stadium-sized crater, significantly reshaped the 500-foot-wide asteroid, and left it "tumbling wildly" in its orbit.
-
-A major discovery by Hera is a swarm of hundreds of boulders, ranging in size from footballs to washing machines, surrounding the asteroids. While many of these fragments likely resulted from the DART impact, scientists are investigating if some are ancient relics of the system’s formation. This debris field presents a navigational challenge for Hera’s next phase; in January, the spacecraft will deploy two CubeSats, Juventas and Milani, to conduct landings and study the asteroid’s mass, composition, and internal structure.
-
-These findings are critical for the future of planetary defense. Scientists noted that low-gravity environments cause asteroids to behave in counterintuitive ways, making Hera’s detailed observations essential for refining predictive models. By understanding the physical properties of Dimorphos and how it responded to the impact, researchers hope to develop a reliable "breakthrough" strategy for deflecting asteroids that may one day pose a real threat to Earth.
-
----
-
-## 15. Rayshader 1.0：走出矩阵
-
-**原文标题**: Rayshader 1.0: Exit the Matrix
-
-**原文链接**: [https://www.tylermw.com/posts/rayverse/rayshader-1-0-exit-the-matrix.html](https://www.tylermw.com/posts/rayverse/rayshader-1-0-exit-the-matrix.html)
-
-生成摘要时出错
-
----
-
-## 16. Scrapheap America
-
-**原文标题**: Scrapheap America
-
-**原文链接**: [https://dansinker.com/posts/2026-11-20-scrapheap/](https://dansinker.com/posts/2026-11-20-scrapheap/)
-
-生成摘要时出错
-
----
-
-## 17. Show HN: DragDropMath – Learn math by feel
-
-**原文标题**: Show HN: DragDropMath – Learn math by feel
-
-**原文链接**: [https://dragdropmath.com/](https://dragdropmath.com/)
-
-生成摘要时出错
-
----
-
-## 18. 迈克尔·尼尔森下架了他关于神经网络的书。
+## 56. Michael Nielsen took down his book on neural nets
 
 **原文标题**: Michael Nielsen took down his book on neural nets
 
@@ -296,37 +640,77 @@ These findings are critical for the future of planetary defense. Scientists note
 
 ---
 
-## 19. Prospero: Bloat-free, native AI coding harness with ImGui
+## 57. Roald Dahl's contribution to neurosurgery: the Wade-Dahl-Till shunt
 
-**原文标题**: Prospero: Bloat-free, native AI coding harness with ImGui
+**原文标题**: Roald Dahl's contribution to neurosurgery: the Wade-Dahl-Till shunt
 
-**原文链接**: [https://github.com/skeeto/prospero](https://github.com/skeeto/prospero)
-
-生成摘要时出错
-
----
-
-## 20. Atlantic 1866: information and shipping in the age of the telegraph
-
-**原文标题**: Atlantic 1866: information and shipping in the age of the telegraph
-
-**原文链接**: [https://atlantic-1866.com/](https://atlantic-1866.com/)
+**原文链接**: [https://pmc.ncbi.nlm.nih.gov/articles/PMC3029661/](https://pmc.ncbi.nlm.nih.gov/articles/PMC3029661/)
 
 生成摘要时出错
 
 ---
 
-## 21. False computer-checked proofs
+## 58. First images of the impact of DART asteroid deflection experiment
 
-**原文标题**: False computer-checked proofs
+**原文标题**: First images of the impact of DART asteroid deflection experiment
 
-**原文链接**: [https://cr.yp.to/proofs/falseccp.html](https://cr.yp.to/proofs/falseccp.html)
+**原文链接**: [https://arstechnica.com/space/2026/11/europes-hera-mission-returns-to-the-chaotic-scene-of-a-cosmic-smashup/](https://arstechnica.com/space/2026/11/europes-hera-mission-returns-to-the-chaotic-scene-of-a-cosmic-smashup/)
 
 生成摘要时出错
 
 ---
 
-## 22. Show HN: Analysis of Hacker News predictions since 2008
+## 59. 9/UX: a Macintosh-inspired desktop for 9front
+
+**原文标题**: 9/UX: a Macintosh-inspired desktop for 9front
+
+**原文链接**: [https://progrium.github.io/9ux/](https://progrium.github.io/9ux/)
+
+生成摘要时出错
+
+---
+
+## 60. The Platonic Representation Hypothesis Has Been Validated
+
+**原文标题**: The Platonic Representation Hypothesis Has Been Validated
+
+**原文链接**: [https://andrewtrask.substack.com/p/the-platonic-representation-hypothesis](https://andrewtrask.substack.com/p/the-platonic-representation-hypothesis)
+
+生成摘要时出错
+
+---
+
+## 61. Objections to .php application being published on ICANN site
+
+**原文标题**: Objections to .php application being published on ICANN site
+
+**原文链接**: [https://pub.roddie.digital/3n3aavxi6hc2g](https://pub.roddie.digital/3n3aavxi6hc2g)
+
+生成摘要时出错
+
+---
+
+## 62. Rayshader 1.0: Exit the Matrix
+
+**原文标题**: Rayshader 1.0: Exit the Matrix
+
+**原文链接**: [https://www.tylermw.com/posts/rayverse/rayshader-1-0-exit-the-matrix.html](https://www.tylermw.com/posts/rayverse/rayshader-1-0-exit-the-matrix.html)
+
+生成摘要时出错
+
+---
+
+## 63. Show HN: Fleetlayer – Framework for running many AI agents on multiple machines
+
+**原文标题**: Show HN: Fleetlayer – Framework for running many AI agents on multiple machines
+
+**原文链接**: [https://fleetlayer.ai/](https://fleetlayer.ai/)
+
+生成摘要时出错
+
+---
+
+## 64. Show HN: Analysis of Hacker News predictions since 2008
 
 **原文标题**: Show HN: Analysis of Hacker News predictions since 2008
 
@@ -336,77 +720,47 @@ These findings are critical for the future of planetary defense. Scientists note
 
 ---
 
-## 23. 利底亚半音阶调性组织概念
+## 65. Show HN: DragDropMath – Learn math by feel
 
-**原文标题**: Lydian Chromatic Concept of Tonal Organization
+**原文标题**: Show HN: DragDropMath – Learn math by feel
 
-**原文链接**: [https://en.wikipedia.org/wiki/Lydian_Chromatic_Concept_of_Tonal_Organization](https://en.wikipedia.org/wiki/Lydian_Chromatic_Concept_of_Tonal_Organization)
-
-生成摘要时出错
-
----
-
-## 24. SessionGraph: Visualize all your coding agent sessions in one interactive graph
-
-**原文标题**: SessionGraph: Visualize all your coding agent sessions in one interactive graph
-
-**原文链接**: [https://sessiongraph.ai/](https://sessiongraph.ai/)
+**原文链接**: [https://dragdropmath.com/](https://dragdropmath.com/)
 
 生成摘要时出错
 
 ---
 
-## 25. I am scared: Careless People – Sarah Wynn-Williams on living under a gag order
+## 66. Signals
 
-**原文标题**: I am scared: Careless People – Sarah Wynn-Williams on living under a gag order
+**原文标题**: Signals
 
-**原文链接**: [https://www.theguardian.com/books/2026/nov/27/careless-people-author-sarah-wynn-williams-the-silence-is-mine-it-doesnt-have-to-be-yours](https://www.theguardian.com/books/2026/nov/27/careless-people-author-sarah-wynn-williams-the-silence-is-mine-it-doesnt-have-to-be-yours)
-
-生成摘要时出错
-
----
-
-## 26. Show HN: Getting 101 tok/s from Inkling 2 Mini in vLLM on one GB10
-
-**原文标题**: Show HN: Getting 101 tok/s from Inkling 2 Mini in vLLM on one GB10
-
-**原文链接**: [https://runtimenotes.com/blog/getting-101-tok-s-from-inkling-2-mini-in-vllm-on-one-gb10/](https://runtimenotes.com/blog/getting-101-tok-s-from-inkling-2-mini-in-vllm-on-one-gb10/)
+**原文链接**: [https://www.quarter--mile.com/Signals](https://www.quarter--mile.com/Signals)
 
 生成摘要时出错
 
 ---
 
-## 27. The need for a formally verifiable mainstream programming language
+## 67. False computer-checked proofs
 
-**原文标题**: The need for a formally verifiable mainstream programming language
+**原文标题**: False computer-checked proofs
 
-**原文链接**: [https://blainehansen.me/post/mainstream-verifiable-language/](https://blainehansen.me/post/mainstream-verifiable-language/)
-
-生成摘要时出错
-
----
-
-## 28. Making a 3D fantasy map like a 16th-Century atlas
-
-**原文标题**: Making a 3D fantasy map like a 16th-Century atlas
-
-**原文链接**: [https://www.spritefusion.com/blog/making-a-fantasy-map-like-a-16th-century-atlas](https://www.spritefusion.com/blog/making-a-fantasy-map-like-a-16th-century-atlas)
+**原文链接**: [https://cr.yp.to/proofs/falseccp.html](https://cr.yp.to/proofs/falseccp.html)
 
 生成摘要时出错
 
 ---
 
-## 29. Quad9 Blocks Nginx2root.com
+## 68. The Quantum Omelette Problem
 
-**原文标题**: Quad9 Blocks Nginx2root.com
+**原文标题**: The Quantum Omelette Problem
 
-**原文链接**: [https://quad9.net/?url=nginx2root.com#domain-tester](https://quad9.net/?url=nginx2root.com#domain-tester)
+**原文链接**: [https://quantumfrontiers.com/2026/10/11/the-quantum-omelette-problem-how-much-energy-belongs-to-the-yolk/](https://quantumfrontiers.com/2026/10/11/the-quantum-omelette-problem-how-much-energy-belongs-to-the-yolk/)
 
 生成摘要时出错
 
 ---
 
-## 30. Claude sabotaging ML research tasks?
+## 69. Claude sabotaging ML research tasks?
 
 **原文标题**: Claude sabotaging ML research tasks?
 
@@ -416,37 +770,7 @@ These findings are critical for the future of planetary defense. Scientists note
 
 ---
 
-## 31. 张量渐近谱中的欧几里得几何 [pdf]
-
-**原文标题**: Euclidean geometry in the asymptotic spectrum of tensors [pdf]
-
-**原文链接**: [https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf)
-
-生成摘要时出错
-
----
-
-## 32. US Air Force's cloud computing platform hacked
-
-**原文标题**: US Air Force's cloud computing platform hacked
-
-**原文链接**: [https://news.sky.com/story/us-air-forces-cloud-computing-platform-hacked-13617163](https://news.sky.com/story/us-air-forces-cloud-computing-platform-hacked-13617163)
-
-生成摘要时出错
-
----
-
-## 33. Show HN: I restored Palm's last device, and brought its OS to other platforms
-
-**原文标题**: Show HN: I restored Palm's last device, and brought its OS to other platforms
-
-**原文链接**: [https://www.webosarchive.org/pivot/2026/11/27/the-story-so-far/](https://www.webosarchive.org/pivot/2026/11/27/the-story-so-far/)
-
-生成摘要时出错
-
----
-
-## 34. "What's Claude's fursona?" and other questions
+## 70. "What's Claude's fursona?" and other questions
 
 **原文标题**: "What's Claude's fursona?" and other questions
 
@@ -456,47 +780,17 @@ These findings are critical for the future of planetary defense. Scientists note
 
 ---
 
-## 35. Kamil Khan Mumtaz: Pakistani architect, admired at home, almost invisible abroad
+## 71. States sue SpaceX to stop Grok from generating child sex images, revenge porn
 
-**原文标题**: Kamil Khan Mumtaz: Pakistani architect, admired at home, almost invisible abroad
+**原文标题**: States sue SpaceX to stop Grok from generating child sex images, revenge porn
 
-**原文链接**: [https://worksinprogress.co/issue/the-greatest-architect-youve-never-heard-of-is-in-pakistan/](https://worksinprogress.co/issue/the-greatest-architect-youve-never-heard-of-is-in-pakistan/)
-
-生成摘要时出错
-
----
-
-## 36. A Deterministic Subexponential-Time Algorithm for the Discrete Logarithm Problem [pdf]
-
-**原文标题**: A Deterministic Subexponential-Time Algorithm for the Discrete Logarithm Problem [pdf]
-
-**原文链接**: [https://eprint.iacr.org/2026/3020.pdf](https://eprint.iacr.org/2026/3020.pdf)
+**原文链接**: [https://www.oag.state.va.us/media-center/news-releases/jay-jones/3162-attorneys-general-jones-and-rayfield-file-suit-against-spacex-parent-company-of-x-xai-and-grok-over-creation-and-promotion-of-child-exploitation-and-non-consensual-images-on-platform](https://www.oag.state.va.us/media-center/news-releases/jay-jones/3162-attorneys-general-jones-and-rayfield-file-suit-against-spacex-parent-company-of-x-xai-and-grok-over-creation-and-promotion-of-child-exploitation-and-non-consensual-images-on-platform)
 
 生成摘要时出错
 
 ---
 
-## 37. Group chat where your AI talks behind your back
-
-**原文标题**: Group chat where your AI talks behind your back
-
-**原文链接**: [https://construct22.com/](https://construct22.com/)
-
-生成摘要时出错
-
----
-
-## 38. Treasury CIO Is Vibe Coding a Civilization Clone During Treasury Department Hack
-
-**原文标题**: Treasury CIO Is Vibe Coding a Civilization Clone During Treasury Department Hack
-
-**原文链接**: [https://www.404media.co/sam-corcos-legatum-treasury-cio-is-vibe-coding-a-civilization-clone-during-treasury-department-hack/](https://www.404media.co/sam-corcos-legatum-treasury-cio-is-vibe-coding-a-civilization-clone-during-treasury-department-hack/)
-
-生成摘要时出错
-
----
-
-## 39. AI made self-hosting fun again
+## 72. AI made self-hosting fun again
 
 **原文标题**: AI made self-hosting fun again
 
@@ -506,217 +800,147 @@ These findings are critical for the future of planetary defense. Scientists note
 
 ---
 
-## 40. Hard Drive pricing has gotten bad
+## 73. jjack: A CLI and TypeScript library to help jj users manage PR stacks on GitHub
 
-**原文标题**: Hard Drive pricing has gotten bad
+**原文标题**: jjack: A CLI and TypeScript library to help jj users manage PR stacks on GitHub
 
-**原文链接**: [https://blog.ktz.me/black-friday-hard-drive-prices-are-messed-up/](https://blog.ktz.me/black-friday-hard-drive-prices-are-messed-up/)
-
-生成摘要时出错
-
----
-
-## 41. New York and California age gating rules go into effect in the new year
-
-**原文标题**: New York and California age gating rules go into effect in the new year
-
-**原文链接**: [https://www.eff.org/deeplinks/2026/11/new-york-and-california-age-gating-rules-go-effect-new-year](https://www.eff.org/deeplinks/2026/11/new-york-and-california-age-gating-rules-go-effect-new-year)
+**原文链接**: [https://github.com/david-crespo/jjack](https://github.com/david-crespo/jjack)
 
 生成摘要时出错
 
 ---
 
-## 42. Michael Giles, co-founder and drummer of King Crimson, dies aged 84
+## 74. How WinHelp Files Work
 
-**原文标题**: Michael Giles, co-founder and drummer of King Crimson, dies aged 84
+**原文标题**: How WinHelp Files Work
 
-**原文链接**: [https://www.theguardian.com/music/2026/nov/26/michael-giles-co-founder-and-drummer-of-king-crimson-dies-aged-84](https://www.theguardian.com/music/2026/nov/26/michael-giles-co-founder-and-drummer-of-king-crimson-dies-aged-84)
-
-生成摘要时出错
-
----
-
-## 43. Show HN: Glossbeam – Highlight text on your Mac to see an explanation beside it
-
-**原文标题**: Show HN: Glossbeam – Highlight text on your Mac to see an explanation beside it
-
-**原文链接**: [https://github.com/YasserShkeir/glossbeam-open](https://github.com/YasserShkeir/glossbeam-open)
+**原文链接**: [https://quin.fyi/posts/how-winhelp-files-work.html](https://quin.fyi/posts/how-winhelp-files-work.html)
 
 生成摘要时出错
 
 ---
 
-## 44. Company Culture = Slack Emoji ÷ √Headcount
+## 75. SessionGraph: Visualize all your coding agent sessions in one interactive graph
 
-**原文标题**: Company Culture = Slack Emoji ÷ √Headcount
+**原文标题**: SessionGraph: Visualize all your coding agent sessions in one interactive graph
 
-**原文链接**: [https://lia.mg/posts/measuring-company-culture-with-slack-emoji/](https://lia.mg/posts/measuring-company-culture-with-slack-emoji/)
-
-生成摘要时出错
-
----
-
-## 45. Banks look to dump AI debt
-
-**原文标题**: Banks look to dump AI debt
-
-**原文链接**: [https://www.semafor.com/article/11/26/2026/banks-look-to-dump-ai-debt](https://www.semafor.com/article/11/26/2026/banks-look-to-dump-ai-debt)
+**原文链接**: [https://sessiongraph.ai/](https://sessiongraph.ai/)
 
 生成摘要时出错
 
 ---
 
-## 46. UX: Immediate Intent vs. Optimistic Update
+## 76. Making a 3D fantasy map like a 16th-Century atlas
 
-**原文标题**: UX: Immediate Intent vs. Optimistic Update
+**原文标题**: Making a 3D fantasy map like a 16th-Century atlas
 
-**原文链接**: [https://romshark.github.io/ux-immediate-intent/](https://romshark.github.io/ux-immediate-intent/)
-
-生成摘要时出错
-
----
-
-## 47. Synthetic fuel from sunlight, water and air
-
-**原文标题**: Synthetic fuel from sunlight, water and air
-
-**原文链接**: [https://blog.terraformindustries.com/2026/11/24/terraform-industries-activates-muroc-desert-test-site/](https://blog.terraformindustries.com/2026/11/24/terraform-industries-activates-muroc-desert-test-site/)
+**原文链接**: [https://www.spritefusion.com/blog/making-a-fantasy-map-like-a-16th-century-atlas](https://www.spritefusion.com/blog/making-a-fantasy-map-like-a-16th-century-atlas)
 
 生成摘要时出错
 
 ---
 
-## 48. Buy Nothing Day – Friday November 27th 2026
+## 77. Hackers breach Erlang and Elixir package manager
 
-**原文标题**: Buy Nothing Day – Friday November 27th 2026
+**原文标题**: Hackers breach Erlang and Elixir package manager
 
-**原文链接**: [https://www.buynothingday.co.uk/](https://www.buynothingday.co.uk/)
-
-生成摘要时出错
-
----
-
-## 49. Mental Health Resources and Political Engagement
-
-**原文标题**: Mental Health Resources and Political Engagement
-
-**原文链接**: [https://onlinelibrary.wiley.com/doi/abs/10.1111/ssqu.70219](https://onlinelibrary.wiley.com/doi/abs/10.1111/ssqu.70219)
+**原文链接**: [https://risky.biz/risky-bulletin-hackers-breach-erlang-and-elixir-package-manager/](https://risky.biz/risky-bulletin-hackers-breach-erlang-and-elixir-package-manager/)
 
 生成摘要时出错
 
 ---
 
-## 50. 'Everybody Is Going to Be Made Obsolete'
+## 78. The AT&T Unix PC (3B1) VM
 
-**原文标题**: 'Everybody Is Going to Be Made Obsolete'
+**原文标题**: The AT&T Unix PC (3B1) VM
 
-**原文链接**: [https://www.chronicle.com/article/everybody-is-going-to-be-made-obsolete](https://www.chronicle.com/article/everybody-is-going-to-be-made-obsolete)
-
-生成摘要时出错
-
----
-
-## 51. Spitting in the Face of Glaude
-
-**原文标题**: Spitting in the Face of Glaude
-
-**原文链接**: [https://www.tracingwoodgrains.com/p/spitting-in-the-face-of-glaude](https://www.tracingwoodgrains.com/p/spitting-in-the-face-of-glaude)
+**原文链接**: [https://virtuallyfun.com/2026/11/22/the-ultimate-att-unix-pc-3b1-vm-w-tcp-ip-and-apps/](https://virtuallyfun.com/2026/11/22/the-ultimate-att-unix-pc-3b1-vm-w-tcp-ip-and-apps/)
 
 生成摘要时出错
 
 ---
 
-## 52. Doing It the Hard Way
+## 79. FastLanes: Next-gen File Format [pdf]
 
-**原文标题**: Doing It the Hard Way
+**原文标题**: FastLanes: Next-gen File Format [pdf]
 
-**原文链接**: [https://terraformindustries.wordpress.com/2026/11/04/doing-it-the-hard-way/](https://terraformindustries.wordpress.com/2026/11/04/doing-it-the-hard-way/)
-
-生成摘要时出错
-
----
-
-## 53. Show HN: King – Man + Woman = ?
-
-**原文标题**: Show HN: King – Man + Woman = ?
-
-**原文链接**: [https://kingminusman.com/](https://kingminusman.com/)
+**原文链接**: [https://research.vu.nl/files/447013431/afroozehphdthesis%20-%2069280d90f0bfd.pdf](https://research.vu.nl/files/447013431/afroozehphdthesis%20-%2069280d90f0bfd.pdf)
 
 生成摘要时出错
 
 ---
 
-## 54. Show HN: I wrote an entire Vim manual over 4 years
+## 80. Group chat where your AI talks behind your back
 
-**原文标题**: Show HN: I wrote an entire Vim manual over 4 years
+**原文标题**: Group chat where your AI talks behind your back
 
-**原文链接**: [http://themouseless.dev/vim/](http://themouseless.dev/vim/)
-
-生成摘要时出错
-
----
-
-## 55. YouTube Ad Punisher – Auto-reloads YouTube pages when an ad plays
-
-**原文标题**: YouTube Ad Punisher – Auto-reloads YouTube pages when an ad plays
-
-**原文链接**: [https://github.com/antonpictures/youtube-punisher](https://github.com/antonpictures/youtube-punisher)
+**原文链接**: [https://construct22.com/](https://construct22.com/)
 
 生成摘要时出错
 
 ---
 
-## 56. An introduction to uncertainty in machine learning
+## 81. Prospero: Bloat-free, native AI coding harness with ImGui
 
-**原文标题**: An introduction to uncertainty in machine learning
+**原文标题**: Prospero: Bloat-free, native AI coding harness with ImGui
 
-**原文链接**: [https://chrhenning.com/blog/2026/introduction-to-uncertainty/](https://chrhenning.com/blog/2026/introduction-to-uncertainty/)
-
-生成摘要时出错
-
----
-
-## 57. 'Some Things Never Leave You': Christian Livermore on Poverty's Indelible Marks
-
-**原文标题**: 'Some Things Never Leave You': Christian Livermore on Poverty's Indelible Marks
-
-**原文链接**: [https://longreads.com/2022/10/11/some-things-never-leave-you-christian-livermore-on-povertys-indelible-marks/](https://longreads.com/2022/10/11/some-things-never-leave-you-christian-livermore-on-povertys-indelible-marks/)
+**原文链接**: [https://github.com/skeeto/prospero](https://github.com/skeeto/prospero)
 
 生成摘要时出错
 
 ---
 
-## 58. An algebraic quantization of gravity from the null cone
+## 82. Quad9 Blocks Nginx2root.com
 
-**原文标题**: An algebraic quantization of gravity from the null cone
+**原文标题**: Quad9 Blocks Nginx2root.com
 
-**原文链接**: [https://arxiv.org/abs/2611.34924](https://arxiv.org/abs/2611.34924)
-
-生成摘要时出错
-
----
-
-## 59. Open Historical Map
-
-**原文标题**: Open Historical Map
-
-**原文链接**: [https://www.openhistoricalmap.org/](https://www.openhistoricalmap.org/)
+**原文链接**: [https://quad9.net/?url=nginx2root.com#domain-tester](https://quad9.net/?url=nginx2root.com#domain-tester)
 
 生成摘要时出错
 
 ---
 
-## 60. Pimalaya goes stable: Himalaya v3 and the pimdir standard
+## 83. Show HN: A 52 KB WebAssembly engine that runs Qwen3.5-2B in a browser tab
 
-**原文标题**: Pimalaya goes stable: Himalaya v3 and the pimdir standard
+**原文标题**: Show HN: A 52 KB WebAssembly engine that runs Qwen3.5-2B in a browser tab
 
-**原文链接**: [https://blog.pimalaya.org/pimalaya-goes-stable/](https://blog.pimalaya.org/pimalaya-goes-stable/)
+**原文链接**: [https://tesseracted.com/experiments-llm-os/](https://tesseracted.com/experiments-llm-os/)
 
 生成摘要时出错
 
 ---
 
-## 61. 1Password Security Incident
+## 84. Lydian Chromatic Concept of Tonal Organization
+
+**原文标题**: Lydian Chromatic Concept of Tonal Organization
+
+**原文链接**: [https://en.wikipedia.org/wiki/Lydian_Chromatic_Concept_of_Tonal_Organization](https://en.wikipedia.org/wiki/Lydian_Chromatic_Concept_of_Tonal_Organization)
+
+生成摘要时出错
+
+---
+
+## 85. US Air Force's cloud computing platform hacked
+
+**原文标题**: US Air Force's cloud computing platform hacked
+
+**原文链接**: [https://news.sky.com/story/us-air-forces-cloud-computing-platform-hacked-13617163](https://news.sky.com/story/us-air-forces-cloud-computing-platform-hacked-13617163)
+
+生成摘要时出错
+
+---
+
+## 86. Show HN: I restored Palm's last device, and brought its OS to other platforms
+
+**原文标题**: Show HN: I restored Palm's last device, and brought its OS to other platforms
+
+**原文链接**: [https://www.webosarchive.org/pivot/2026/11/27/the-story-so-far/](https://www.webosarchive.org/pivot/2026/11/27/the-story-so-far/)
+
+生成摘要时出错
+
+---
+
+## 87. 1Password Security Incident
 
 **原文标题**: 1Password Security Incident
 
@@ -726,137 +950,117 @@ These findings are critical for the future of planetary defense. Scientists note
 
 ---
 
-## 62. The Cutthroat Business of Shipwrecks
+## 88. A Deterministic Subexponential-Time Algorithm for the Discrete Logarithm Problem [pdf]
 
-**原文标题**: The Cutthroat Business of Shipwrecks
+**原文标题**: A Deterministic Subexponential-Time Algorithm for the Discrete Logarithm Problem [pdf]
 
-**原文链接**: [https://daily.jstor.org/the-cutthroat-business-of-shipwrecks/](https://daily.jstor.org/the-cutthroat-business-of-shipwrecks/)
-
-生成摘要时出错
-
----
-
-## 63. AMD-specific fork of llama.cpp
-
-**原文标题**: AMD-specific fork of llama.cpp
-
-**原文链接**: [https://devnull.land/amd-specific-llama-cpp](https://devnull.land/amd-specific-llama-cpp)
+**原文链接**: [https://eprint.iacr.org/2026/3020.pdf](https://eprint.iacr.org/2026/3020.pdf)
 
 生成摘要时出错
 
 ---
 
-## 64. Claude Code Skills Now Sharable Across Teams
+## 89. Same Streets, Different Empires: The Hidden Narrative of Map Copyright
 
-**原文标题**: Claude Code Skills Now Sharable Across Teams
+**原文标题**: Same Streets, Different Empires: The Hidden Narrative of Map Copyright
 
-**原文链接**: [https://emergent.sh/news/claude-code-skills-now-sharable-across-teams](https://emergent.sh/news/claude-code-skills-now-sharable-across-teams)
-
-生成摘要时出错
-
----
-
-## 65. Rvoip: VoIP stack in Rust
-
-**原文标题**: Rvoip: VoIP stack in Rust
-
-**原文链接**: [https://github.com/eisenzopf/rvoip](https://github.com/eisenzopf/rvoip)
+**原文链接**: [https://blogs.loc.gov/maps/2026/11/same-streets-different-empires/](https://blogs.loc.gov/maps/2026/11/same-streets-different-empires/)
 
 生成摘要时出错
 
 ---
 
-## 66. Moat: OpenRouter replacement
+## 90. fplotlib – Fortran Plotting Library
 
-**原文标题**: Moat: OpenRouter replacement
+**原文标题**: fplotlib – Fortran Plotting Library
 
-**原文链接**: [https://commandcode.ai/moat](https://commandcode.ai/moat)
-
-生成摘要时出错
-
----
-
-## 67. Kimi for Science: More scientific ideas, made possible
-
-**原文标题**: Kimi for Science: More scientific ideas, made possible
-
-**原文链接**: [https://www.kimi.ai/news/kimi-for-science-program](https://www.kimi.ai/news/kimi-for-science-program)
+**原文链接**: [https://github.com/fortran-lang/fplotlib](https://github.com/fortran-lang/fplotlib)
 
 生成摘要时出错
 
 ---
 
-## 68. Rumor: P equals NP and OpenAI was the lab that solved it
+## 91. The need for a formally verifiable mainstream programming language
 
-**原文标题**: Rumor: P equals NP and OpenAI was the lab that solved it
+**原文标题**: The need for a formally verifiable mainstream programming language
 
-**原文链接**: [https://twitter.com/imjustnewatai/status/2124999308298567840](https://twitter.com/imjustnewatai/status/2124999308298567840)
-
-生成摘要时出错
-
----
-
-## 69. CTO of 'RansomwareHelp' indicted for wire fraud
-
-**原文标题**: CTO of 'RansomwareHelp' indicted for wire fraud
-
-**原文链接**: [https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/](https://krebsonsecurity.com/2026/11/cto-of-ransomwarehelp-indicted-for-wire-fraud/)
+**原文链接**: [https://blainehansen.me/post/mainstream-verifiable-language/](https://blainehansen.me/post/mainstream-verifiable-language/)
 
 生成摘要时出错
 
 ---
 
-## 70. Marmot, an Alternative Go Compiler
+## 92. The Last Thing They Said
 
-**原文标题**: Marmot, an Alternative Go Compiler
+**原文标题**: The Last Thing They Said
 
-**原文链接**: [https://marmot.gaurav.zip/](https://marmot.gaurav.zip/)
-
-生成摘要时出错
-
----
-
-## 71. Novita, StreamLake, etc. are ByteDance Ark wrappers
-
-**原文标题**: Novita, StreamLake, etc. are ByteDance Ark wrappers
-
-**原文链接**: [https://kendell.dev/blog/arkwrapper/](https://kendell.dev/blog/arkwrapper/)
+**原文链接**: [https://socialhome.network/content/31594834](https://socialhome.network/content/31594834)
 
 生成摘要时出错
 
 ---
 
-## 72. Curiosity Is No Solo Act
+## 93. The Comfortable Life Is Killing You
 
-**原文标题**: Curiosity Is No Solo Act
+**原文标题**: The Comfortable Life Is Killing You
 
-**原文链接**: [https://thereader.mitpress.mit.edu/curiosity-is-no-solo-act/](https://thereader.mitpress.mit.edu/curiosity-is-no-solo-act/)
-
-生成摘要时出错
-
----
-
-## 73. Largest 2D Chart library in the world using BUI: BlenderUI
-
-**原文标题**: Largest 2D Chart library in the world using BUI: BlenderUI
-
-**原文链接**: [https://bui.preetham.top/charts/](https://bui.preetham.top/charts/)
+**原文链接**: [https://poeticoutlaws.substack.com/p/the-comfortable-life-is-killing-you](https://poeticoutlaws.substack.com/p/the-comfortable-life-is-killing-you)
 
 生成摘要时出错
 
 ---
 
-## 74. Intel One Mono font (2023)
+## 94. 'Big fat lady' hawk who ate too many chickens to fly soars free once again
 
-**原文标题**: Intel One Mono font (2023)
+**原文标题**: 'Big fat lady' hawk who ate too many chickens to fly soars free once again
 
-**原文链接**: [https://github.com/intel/intel-one-mono](https://github.com/intel/intel-one-mono)
+**原文链接**: [https://www.cbc.ca/radio/asithappens/hefty-hawk-released-9.7439479](https://www.cbc.ca/radio/asithappens/hefty-hawk-released-9.7439479)
 
 生成摘要时出错
 
 ---
 
-## 75. Smart people who give a shit use tools
+## 95. A new way to extract oxygen from lunar soil could support bases on the Moon
+
+**原文标题**: A new way to extract oxygen from lunar soil could support bases on the Moon
+
+**原文链接**: [https://theconversation.com/a-new-way-to-extract-oxygen-from-lunar-soil-could-support-bases-on-the-moon-295600](https://theconversation.com/a-new-way-to-extract-oxygen-from-lunar-soil-could-support-bases-on-the-moon-295600)
+
+生成摘要时出错
+
+---
+
+## 96. Telegram warns iPhone users of mass hacks; CEO says a website visit may suffice
+
+**原文标题**: Telegram warns iPhone users of mass hacks; CEO says a website visit may suffice
+
+**原文链接**: [https://dev.ua/en/news/durov-1795852825](https://dev.ua/en/news/durov-1795852825)
+
+生成摘要时出错
+
+---
+
+## 97. Cyberpunk Television Shows
+
+**原文标题**: Cyberpunk Television Shows
+
+**原文链接**: [https://shellzine.net/cyberpunk-television/](https://shellzine.net/cyberpunk-television/)
+
+生成摘要时出错
+
+---
+
+## 98. Euclidean geometry in the asymptotic spectrum of tensors [pdf]
+
+**原文标题**: Euclidean geometry in the asymptotic spectrum of tensors [pdf]
+
+**原文链接**: [https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf](https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf)
+
+生成摘要时出错
+
+---
+
+## 99. Smart people who give a shit use tools
 
 **原文标题**: Smart people who give a shit use tools
 
@@ -866,251 +1070,11 @@ These findings are critical for the future of planetary defense. Scientists note
 
 ---
 
-## 76. Google Will Make AI Agents Use Its MCP Servers. The Gmail One Can't Send Email
+## 100. Every Call
 
-**原文标题**: Google Will Make AI Agents Use Its MCP Servers. The Gmail One Can't Send Email
+**原文标题**: Every Call
 
-**原文链接**: [https://techstackups.com/articles/google-workspace-ai-agents-mcp/](https://techstackups.com/articles/google-workspace-ai-agents-mcp/)
-
-生成摘要时出错
-
----
-
-## 77. The NFL Player Who Left Football for Math
-
-**原文标题**: The NFL Player Who Left Football for Math
-
-**原文链接**: [https://www.nytimes.com/2026/11/26/science/john-urschel-ai-nfl-math.html](https://www.nytimes.com/2026/11/26/science/john-urschel-ai-nfl-math.html)
-
-生成摘要时出错
-
----
-
-## 78. The New York Times warns photographers not to update Photoshop over AI features
-
-**原文标题**: The New York Times warns photographers not to update Photoshop over AI features
-
-**原文链接**: [https://www.theverge.com/ai-artificial-intelligence/1041227/the-new-york-times-warns-photographers-not-to-update-photoshop-over-ai-features](https://www.theverge.com/ai-artificial-intelligence/1041227/the-new-york-times-warns-photographers-not-to-update-photoshop-over-ai-features)
-
-生成摘要时出错
-
----
-
-## 79. Nextcloud Office Desktop app
-
-**原文标题**: Nextcloud Office Desktop app
-
-**原文链接**: [https://nextcloud.com/blog/euro-office-comes-to-your-desktop-with-the-nextcloud-office-desktop-app/](https://nextcloud.com/blog/euro-office-comes-to-your-desktop-with-the-nextcloud-office-desktop-app/)
-
-生成摘要时出错
-
----
-
-## 80. AI on brink of making online security useless, mathematicians fear
-
-**原文标题**: AI on brink of making online security useless, mathematicians fear
-
-**原文链接**: [https://www.thetimes.com/uk/technology-uk/article/ai-making-online-security-useless-smr73d3n8](https://www.thetimes.com/uk/technology-uk/article/ai-making-online-security-useless-smr73d3n8)
-
-生成摘要时出错
-
----
-
-## 81. An Overview of Go's Tooling: Version 2
-
-**原文标题**: An Overview of Go's Tooling: Version 2
-
-**原文链接**: [https://www.alexedwards.net/blog/an-overview-of-go-tooling-v2](https://www.alexedwards.net/blog/an-overview-of-go-tooling-v2)
-
-生成摘要时出错
-
----
-
-## 82. Write down your password (2005)
-
-**原文标题**: Write down your password (2005)
-
-**原文链接**: [https://www.schneier.com/blog/archives/2005/06/write_down_your.html](https://www.schneier.com/blog/archives/2005/06/write_down_your.html)
-
-生成摘要时出错
-
----
-
-## 83. George Whitesides, 1939-2026
-
-**原文标题**: George Whitesides, 1939-2026
-
-**原文链接**: [https://www.science.org/content/blog-post/george-whitesides-1939-2026](https://www.science.org/content/blog-post/george-whitesides-1939-2026)
-
-生成摘要时出错
-
----
-
-## 84. Show HN: Olumino, a Markdown notes and spaced repetition app
-
-**原文标题**: Show HN: Olumino, a Markdown notes and spaced repetition app
-
-**原文链接**: [https://olumino.app](https://olumino.app)
-
-生成摘要时出错
-
----
-
-## 85. Palliative Care for the Chronically Online
-
-**原文标题**: Palliative Care for the Chronically Online
-
-**原文链接**: [https://idiotecon.substack.com/p/palliative-care-for-the-chronically](https://idiotecon.substack.com/p/palliative-care-for-the-chronically)
-
-生成摘要时出错
-
----
-
-## 86. Welcome to the Madhouse
-
-**原文标题**: Welcome to the Madhouse
-
-**原文链接**: [https://www.antipope.org/charlie/blog-static/2026/11/welcome-to-the-idiocracy.html](https://www.antipope.org/charlie/blog-static/2026/11/welcome-to-the-idiocracy.html)
-
-生成摘要时出错
-
----
-
-## 87. Discovery of curse ritual in trash dump surprises Egyptologist
-
-**原文标题**: Discovery of curse ritual in trash dump surprises Egyptologist
-
-**原文链接**: [https://phys.org/news/2026-11-discovery-curse-ritual-trash-dump.html](https://phys.org/news/2026-11-discovery-curse-ritual-trash-dump.html)
-
-生成摘要时出错
-
----
-
-## 88. Show HN: Three Linux VMs in a browser tab, each running a different browser
-
-**原文标题**: Show HN: Three Linux VMs in a browser tab, each running a different browser
-
-**原文链接**: [https://michidk.github.io/sidebyside/](https://michidk.github.io/sidebyside/)
-
-生成摘要时出错
-
----
-
-## 89. NormalScript: A perfectly normal scripting language
-
-**原文标题**: NormalScript: A perfectly normal scripting language
-
-**原文链接**: [https://psychoscript.com/](https://psychoscript.com/)
-
-生成摘要时出错
-
----
-
-## 90. Porting Rockbox to an undocumented $9 Aliexpress 'YP3' MP3 Player with LLMs
-
-**原文标题**: Porting Rockbox to an undocumented $9 Aliexpress 'YP3' MP3 Player with LLMs
-
-**原文链接**: [https://jayd.ml/2026/11/14/rockbox-on-yp3.html](https://jayd.ml/2026/11/14/rockbox-on-yp3.html)
-
-生成摘要时出错
-
----
-
-## 91. Nvidia Reinstates Jensen Huang as CEO
-
-**原文标题**: Nvidia Reinstates Jensen Huang as CEO
-
-**原文链接**: [https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html](https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html)
-
-生成摘要时出错
-
----
-
-## 92. Show HN: SimDrop – Running iOS simulators in the macOS Finder sidebar
-
-**原文标题**: Show HN: SimDrop – Running iOS simulators in the macOS Finder sidebar
-
-**原文链接**: [https://github.com/rxliuli/sim-drop](https://github.com/rxliuli/sim-drop)
-
-生成摘要时出错
-
----
-
-## 93. Unconditional Integer Factorization in Subexponential Time
-
-**原文标题**: Unconditional Integer Factorization in Subexponential Time
-
-**原文链接**: [https://github.com/google-research/google-research/tree/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/integer_factorization](https://github.com/google-research/google-research/tree/4a7bc8ab0bc770e71a259b7966c500496b99010a/cogentic_research_papers/integer_factorization)
-
-生成摘要时出错
-
----
-
-## 94. Deriving Black-Scholes
-
-**原文标题**: Deriving Black-Scholes
-
-**原文链接**: [https://david.alvarezrosa.com/posts/deriving-black-scholes/](https://david.alvarezrosa.com/posts/deriving-black-scholes/)
-
-生成摘要时出错
-
----
-
-## 95. The matrix multiplication exponent is nine fourths [pdf]
-
-**原文标题**: The matrix multiplication exponent is nine fourths [pdf]
-
-**原文链接**: [https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf)
-
-生成摘要时出错
-
----
-
-## 96. Much shorter version of GRH Lean verification from Anthropic
-
-**原文标题**: Much shorter version of GRH Lean verification from Anthropic
-
-**原文链接**: [https://github.com/lsernau/grh-lean](https://github.com/lsernau/grh-lean)
-
-生成摘要时出错
-
----
-
-## 97. Show HN: Synth Patch Hero
-
-**原文标题**: Show HN: Synth Patch Hero
-
-**原文链接**: [https://swarkentin.github.io/synth-patch-hero/](https://swarkentin.github.io/synth-patch-hero/)
-
-生成摘要时出错
-
----
-
-## 98. Pan Cooke ( pancooke): "A comic I wrote about AI art and what we risk to lose."
-
-**原文标题**: Pan Cooke ( pancooke): "A comic I wrote about AI art and what we risk to lose."
-
-**原文链接**: [https://substack.com/@pancooke/note/c-395539528](https://substack.com/@pancooke/note/c-395539528)
-
-生成摘要时出错
-
----
-
-## 99. Dungeons and Dragons maker will pass AI settlement money to authors
-
-**原文标题**: Dungeons and Dragons maker will pass AI settlement money to authors
-
-**原文链接**: [https://www.seattletimes.com/business/dungeons-dragons-maker-will-pass-ai-settlement-money-to-authors/](https://www.seattletimes.com/business/dungeons-dragons-maker-will-pass-ai-settlement-money-to-authors/)
-
-生成摘要时出错
-
----
-
-## 100. Button Sounds – collection of professionally-recorded button clicks and presses
-
-**原文标题**: Button Sounds – collection of professionally-recorded button clicks and presses
-
-**原文链接**: [https://buttons.joshwcomeau.com/](https://buttons.joshwcomeau.com/)
+**原文链接**: [https://scottaaronson.blog/?p=10387](https://scottaaronson.blog/?p=10387)
 
 生成摘要时出错
 
