@@ -18,8 +18,11 @@ load_dotenv()
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 genai.configure(api_key=GEMINI_API_KEY)
 
-# 创建 Gemini 模型 gemini-2.0-flash-lite/gemini-2.0-flash/gemini-2.0-pro-exp/gemini-3-flash-preview
-model = genai.GenerativeModel('gemini-3-flash-preview')
+# Gemini 模型（按优先级）：免费额度按模型分别计算
+# gemini-3.5-flash-lite / gemini-3.1-flash-lite 各 500 次/天（免费档），
+# 而原来的 gemini-3-flash-preview / gemini-2.5-flash 只有 20 次/天。
+# 两个 Lite 模型轮换，合计 1000 次/天，足够 100 篇 x 1 次调用。
+MODEL_PRIORITY = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite']
 
 def fetch_top_stories(limit=100):
     """获取 Hacker News 上的热门文章链接"""
@@ -129,121 +132,65 @@ def extract_article_content(url):
         print(f"错误详情: {traceback.format_exc()}")
         return ""
 
-def generate_summary(title, content):
-    """使用 Gemini 生成文章摘要"""
-    if not content:
-        return "无法获取文章内容"
-    
-    try:
-        prompt = f"""
-        Title: {title}
-        
-        Content:
-        {content}
-        
-        Provide a concise summary of this article (no more than 300 words), capturing the main points and key information.
-        """
-        
-        response = model.generate_content(prompt)
-        return response.text
-    except Exception as e:
-        print(f"生成摘要时出错: {e}")
-        return "生成摘要时出错"
 
-def generate_summary_from_url(title, url, max_retries=3):
-    """使用 Gemini 直接从 URL 生成文章摘要"""
-    retries = 0
-    while retries < max_retries:
+def call_gemini(prompt):
+    """调 Gemini，429/额度耗尽时自动换下一个模型；全部耗尽返回 None（调用方据此停跑，不再烧额度）。"""
+    last_err = None
+    for model_name in MODEL_PRIORITY:
         try:
-            prompt = f"""
-            Please read and summarize the following article:
-            Title: {title}
-            URL: {url}
-            
-            Provide a concise summary (no more than 300 words), capturing the main points and key information.
-            If you cannot access the article, please respond with "Unable to access the article link."
-            """
-            
-            response = model.generate_content(prompt)
-            return response.text
+            m = genai.GenerativeModel(model_name)
+            return m.generate_content(prompt).text
         except Exception as e:
-            retries += 1
-            if "RATE_LIMIT_EXCEEDED" in str(e):
-                wait_time = 10 * retries  # 递增等待时间
-                print(f"达到速率限制，等待 {wait_time} 秒后重试 ({retries}/{max_retries})...")
-                time.sleep(wait_time)
+            last_err = e
+            msg = str(e)
+            if "429" in msg or "ResourceExhausted" in msg or "quota" in msg.lower():
+                print(f"模型 {model_name} 额度耗尽，换下一个模型重试...")
                 continue
-            print(f"生成摘要时出错: {e}")
-            print(f"错误类型: {type(e).__name__}")
-            print(f"错误详情: {str(e)}")
-            return "生成摘要时出错"
-    return "达到最大重试次数，生成摘要失败"
+            print(f"模型 {model_name} 调用出错: {e}")
+            return None
+    print(f"所有模型额度都耗尽了: {last_err}")
+    return None
 
-def translate_to_chinese(text):
-    """使用 Gemini 将文本翻译成中文"""
-    try:
+
+def generate_chinese_summary(title, content, url):
+    """一次调用直接出中文标题+中文摘要（原来是摘要+翻标题+翻摘要=3 次调用）。返回 (中文标题, 中文摘要)，额度耗尽返回 None。"""
+    if content:
         prompt = f"""
-        Translate the following Original text into Chinese:
-        
-        Requirements:
-        1. Provide only one accurate Chinese translation
-        2. Output the translation directly without explanations or multiple options
-        3. Maintain the meaning and style of the original text
-        4. If it's a title, keep it concise and clear
-        
-        Original text:
-        {text}
-        """
-        
-        response = model.generate_content(prompt)
-        translated_text = response.text
-        
-        # 去除可能的前缀说明
-        prefixes_to_remove = [
-            "以下是将原文翻译成中文的版本，保持了原文的意思和风格：\n\n",
-            "以下是将原文翻译成中文的版本，保持了原文的意思和风格：\n",
-            "以下是将原文翻译成中文的版本，保持原文的意思和风格：\n\n",
-            "以下是将原文翻译成中文的版本，保持原文的意思和风格：\n",
-            "以下是翻译：\n\n",
-            "以下是翻译：\n",
-            "翻译如下：\n\n",
-            "翻译如下：\n",
-            "Here is the Chinese translation:\n\n",
-            "Here is the Chinese translation:\n",
-            "Chinese translation:\n\n",
-            "Chinese translation:\n",
-            "Translation:\n\n",
-            "Translation:\n",
-        ]
-        
-        for prefix in prefixes_to_remove:
-            if translated_text.startswith(prefix):
-                translated_text = translated_text[len(prefix):]
-                break
-        
-        # 移除"要求："和相关内容的模式
-        requirements_patterns = [
-            r'要求：\s*\n*1\.\s*只提供一个准确的中文翻译\s*\n*2\.\s*直接输出翻译.*?(?=\n\n|\Z)',
-            r'要求：\s*\n*[\d\.\s]*只提供.*?(?=\n\n|\Z)',
-            r'要求：\s*\n*[\d\.\s]*直接输出.*?(?=\n\n|\Z)',
-            r'要求：.*?(?=\n\n|\Z)',
-            r'原文：\s*\n*',
-            r'原文翻译：\s*\n*',
-            r'翻译：\s*\n*'
-        ]
-        
-        for pattern in requirements_patterns:
-            translated_text = re.sub(pattern, '', translated_text, flags=re.DOTALL)
-        
-        # 清理多余的空行
-        translated_text = re.sub(r'\n{3,}', '\n\n', translated_text)
-        
-        return translated_text.strip()
-    except Exception as e:
-        print(f"翻译时出错: {e}")
-        print(f"错误类型: {type(e).__name__}")
-        print(f"错误详情: {str(e)}")
-        return text
+请阅读以下文章，直接用中文输出，不要输出英文。
+
+标题：{title}
+
+正文：
+{content[:12000]}
+
+要求：
+1. 第一行输出格式：标题：<中文标题，不超过 30 字>
+2. 第二行起输出格式：摘要：<中文摘要，不超过 300 字，抓住要点>
+3. 只输出这两部分，不要解释、不要多余前缀。
+"""
+    else:
+        prompt = f"""
+请根据标题和链接总结这篇文章，直接用中文输出，不要输出英文。
+
+标题：{title}
+链接：{url}
+
+要求：
+1. 第一行输出格式：标题：<中文标题，不超过 30 字>
+2. 第二行起输出格式：摘要：<中文摘要，不超过 300 字，抓住要点>
+3. 如果无法访问链接，摘要写“无法访问文章链接。”，不要编造内容。
+4. 只输出这两部分，不要解释、不要多余前缀。
+"""
+    text = call_gemini(prompt)
+    if text is None:
+        return None
+    text = text.strip()
+    m_title = re.search(r"标题[：:]\s*(.+)", text)
+    m_sum = re.search(r"摘要[：:]\s*(.+)", text, re.DOTALL)
+    chinese_title = m_title.group(1).strip() if m_title else title
+    chinese_summary = m_sum.group(1).strip() if m_sum else text
+    return chinese_title, chinese_summary
+
 
 def create_markdown_file(stories_with_summaries):
     """创建 Markdown 文件"""
@@ -348,26 +295,22 @@ def main():
         
         # 提取文章内容
         content = extract_article_content(story['url'])
-        
-        # 生成摘要
         if content:
             print(f"成功提取文章内容，长度: {len(content)} 字符")
-            summary = generate_summary(story['title'], content)
         else:
-            print("无法提取文章内容，尝试直接生成摘要（可能会失败）")
-            summary = generate_summary_from_url(story['title'], story['url'])
-        
-        time.sleep(3)  # 增加等待时间到 3 秒,RPM=15
-        
-        # 翻译标题和摘要
-        chinese_title = translate_to_chinese(story['title'])
-        time.sleep(3)  # 每次 API 调用之间添加等待
-        chinese_summary = translate_to_chinese(summary)
-        time.sleep(3)  # 每次 API 调用之间添加等待
-        
+            print("无法提取文章内容，尝试按标题+链接直接生成摘要")
+
+        # 一次调用直接出中文标题+中文摘要；额度耗尽返回 None，停跑并保留已完成的部分
+        result = generate_chinese_summary(story['title'], content, story['url'])
+        if result is None:
+            print("今日免费额度已耗尽，停止继续调用，保留已完成的部分。")
+            break
+        chinese_title, chinese_summary = result
+        time.sleep(4)  # Lite 模型 15 RPM，每次调用间隔 4 秒
+
         stories_with_summaries.append({
             **story,
-            'summary': summary,
+            'summary': chinese_summary,
             'chinese_title': chinese_title,
             'chinese_summary': chinese_summary
         })
