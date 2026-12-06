@@ -31,10 +31,26 @@ def fetch_top_stories(limit=100):
     hn_url = "https://news.ycombinator.com/news?p="
     stories = []
     page = 1
-    
+    headers = {'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36'}
+
     while len(stories) < limit:
-        response = requests.get(f"{hn_url}{page}")
-        soup = BeautifulSoup(response.text, 'html.parser')
+        # 每页最多重试 3 次：HN 偶尔返回非 200（限流/拦截），以前是直接按空页面解析、悄悄返回 0 篇
+        soup = None
+        for attempt in range(1, 4):
+            try:
+                response = requests.get(f"{hn_url}{page}", headers=headers, timeout=30)
+                if response.status_code != 200:
+                    print(f"第 {page} 页请求失败，状态码: {response.status_code}，重试 ({attempt}/3)...")
+                    time.sleep(5 * attempt)
+                    continue
+                soup = BeautifulSoup(response.text, 'html.parser')
+                break
+            except Exception as e:
+                print(f"第 {page} 页请求异常: {e}，重试 ({attempt}/3)...")
+                time.sleep(5 * attempt)
+        if soup is None:
+            print(f"第 {page} 页 3 次重试都失败，停止抓取，已拿到 {len(stories)} 篇。")
+            break
         
         # 获取文章标题和链接
         items = soup.select('tr.athing')
@@ -287,6 +303,9 @@ def main():
     # 获取热门文章
     stories = fetch_top_stories(limit=100)
     print(f"成功获取 {len(stories)} 篇文章")
+    if not stories:
+        print("错误：没有抓到任何文章，不写文件、不覆盖 README，直接退出（返回非 0，让 Actions 显示失败）。")
+        sys.exit(1)
     
     stories_with_summaries = []
     
@@ -322,6 +341,10 @@ def main():
         print(f"已完成第 {i} 篇文章的处理")
         time.sleep(2)
     
+    if not stories_with_summaries:
+        print("错误：没有产出任何摘要（可能是额度耗尽），不写文件、不覆盖 README，直接退出。")
+        sys.exit(1)
+
     # 创建 Markdown 文件
     md_file = create_markdown_file(stories_with_summaries)
     
