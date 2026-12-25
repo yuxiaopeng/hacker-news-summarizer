@@ -2,421 +2,569 @@
 正在获取 Hacker News 上的前 100 篇热门文章...
 成功获取 100 篇文章
 
-正在处理第 1/100 篇文章: OpenAI Codex now refuses to compose original music via MIDI, notation, and code
-成功提取文章内容，长度: 15000 字符
+正在处理第 1/100 篇文章: Freenet 1.0
+成功提取文章内容，长度: 2895 字符
 已完成第 1 篇文章的处理
 
-正在处理第 2/100 篇文章: Open-source AI backers are organizing for a Washington fight
-成功提取文章内容，长度: 4260 字符
+正在处理第 2/100 篇文章: I Built a Ruby Compiler
+成功提取文章内容，长度: 7511 字符
 已完成第 2 篇文章的处理
 
-正在处理第 3/100 篇文章: Getting Started with Open Models
-成功提取文章内容，长度: 15000 字符
+正在处理第 3/100 篇文章: Inference Cooperative
+成功提取文章内容，长度: 1683 字符
 已完成第 3 篇文章的处理
 
-正在处理第 4/100 篇文章: An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs
-成功提取文章内容，长度: 10685 字符
+正在处理第 4/100 篇文章: Astronauts conduct Christmas Eve spacewalk to repair ISS
+提取文章内容时出错: HTTPSConnectionPool(host='www.washingtonpost.com', port=443): Read timed out. (read timeout=15)
+错误类型: ReadTimeout
+错误详情: Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connection.py", line 664, in getresponse
+    httplib_response = super().getresponse()
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/http/client.py", line 1478, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/http/client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/http/client.py", line 304, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/socket.py", line 723, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/ssl.py", line 1315, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/ssl.py", line 1149, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 837, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/util/retry.py", line 519, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 783, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='www.washingtonpost.com', port=443): Read timed out. (read timeout=15)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/hacker-news-summarizer/hacker-news-summarizer/main.py", line 103, in extract_article_content
+    response = requests.get(url, headers=headers, timeout=15)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='www.washingtonpost.com', port=443): Read timed out. (read timeout=15)
+
+无法提取文章内容，尝试按标题+链接直接生成摘要
 已完成第 4 篇文章的处理
 
-正在处理第 5/100 篇文章: Roc is sans-io
-成功提取文章内容，长度: 10200 字符
+正在处理第 5/100 篇文章: /visualize (open-source skill to visualize anything)
+成功提取文章内容，长度: 7522 字符
 已完成第 5 篇文章的处理
 
-正在处理第 6/100 篇文章: The CIA Station in Mexico: The Last JFK Assassination Records Secrets
-成功提取文章内容，长度: 300 字符
+正在处理第 6/100 篇文章: World's largest telescope dome perform its first half-turn
+成功提取文章内容，长度: 3819 字符
 已完成第 6 篇文章的处理
 
-正在处理第 7/100 篇文章: Dutch court orders Meta to halt sales of smart glasses in the Netherlands
-获取文章失败，状态码: 401
-无法提取文章内容，尝试按标题+链接直接生成摘要
+正在处理第 7/100 篇文章: Post-Millennium Problem 1
+成功提取文章内容，长度: 12260 字符
 已完成第 7 篇文章的处理
 
-正在处理第 8/100 篇文章: The hard problem of consciousness doesn't correlate with anything
-成功提取文章内容，长度: 5928 字符
+正在处理第 8/100 篇文章: Challenging projects every programmer should try (2019)
+成功提取文章内容，长度: 10815 字符
 已完成第 8 篇文章的处理
 
-正在处理第 9/100 篇文章: Show HN: Say Sans – see how English sounds
-获取文章失败，状态码: 429
-无法提取文章内容，尝试按标题+链接直接生成摘要
+正在处理第 9/100 篇文章: Daedlock/hyperbox: Hyper fast email client. Linux, macOS and Windows
+成功提取文章内容，长度: 10943 字符
 已完成第 9 篇文章的处理
 
-正在处理第 10/100 篇文章: Backdoor in upstream anacron since Dec 2025
-成功提取文章内容，长度: 5942 字符
+正在处理第 10/100 篇文章: Show HN: Rogue – Edit open-weight language models without using a refusal vector
+成功提取文章内容，长度: 10347 字符
 已完成第 10 篇文章的处理
 
-正在处理第 11/100 篇文章: For decades, he unclogged Mexico City's sewers. No one wants to replace him
-获取文章失败，状态码: 403
-无法提取文章内容，尝试按标题+链接直接生成摘要
+正在处理第 11/100 篇文章: The Grug Brained Developer (2022)
+成功提取文章内容，长度: 15000 字符
 已完成第 11 篇文章的处理
 
-正在处理第 12/100 篇文章: Cutting files is a broken abstraction
-成功提取文章内容，长度: 2835 字符
+正在处理第 12/100 篇文章: Found a backdoor on my NixOS laptop
+成功提取文章内容，长度: 1622 字符
 已完成第 12 篇文章的处理
 
-正在处理第 13/100 篇文章: I built a live commentator for my kids' table hockey game
-成功提取文章内容，长度: 11171 字符
+正在处理第 13/100 篇文章: The Teletext Museum
+成功提取文章内容，长度: 2438 字符
 已完成第 13 篇文章的处理
 
-正在处理第 14/100 篇文章: The IBM mainframe: How it runs and why it survives (2023)
-成功提取文章内容，长度: 15000 字符
+正在处理第 14/100 篇文章: A proposal for a new KDE design system
+获取文章失败，状态码: 403
+无法提取文章内容，尝试按标题+链接直接生成摘要
 已完成第 14 篇文章的处理
 
-正在处理第 15/100 篇文章: Shellvetica
-成功提取文章内容，长度: 2071 字符
+正在处理第 15/100 篇文章: Hy4.1 Flash
+成功提取文章内容，长度: 11796 字符
 已完成第 15 篇文章的处理
 
-正在处理第 16/100 篇文章: NitroUI builds native iOS and Android apps with React and TypeScript
-成功提取文章内容，长度: 1030 字符
+正在处理第 16/100 篇文章: A V.92 software modem that connects to real modems, plus the BBS
+成功提取文章内容，长度: 2613 字符
 已完成第 16 篇文章的处理
 
-正在处理第 17/100 篇文章: Jensen Huang says Nvidia will now be a frontier AI model company
-成功提取文章内容，长度: 6029 字符
+正在处理第 17/100 篇文章: Recreation of the EIM-1 wedding alignment incident
+成功提取文章内容，长度: 548 字符
 已完成第 17 篇文章的处理
 
-正在处理第 18/100 篇文章: A surgery could help prosthetics feel like a natural extension of the body
-成功提取文章内容，长度: 121 字符
+正在处理第 18/100 篇文章: Why does England have green belts?
+成功提取文章内容，长度: 7663 字符
 已完成第 18 篇文章的处理
 
-正在处理第 19/100 篇文章: US ambassador to Belgium threatens country
-获取文章失败，状态码: 403
-无法提取文章内容，尝试按标题+链接直接生成摘要
+正在处理第 19/100 篇文章: How Google builds a data center supply chain AI platform with ADK and MCP
+成功提取文章内容，长度: 9385 字符
 已完成第 19 篇文章的处理
 
-正在处理第 20/100 篇文章: An Ode to Header Files
-成功提取文章内容，长度: 15000 字符
+正在处理第 20/100 篇文章: Show HN: Rejigged - New Designs from Technic sets you already own
+成功提取文章内容，长度: 2330 字符
 已完成第 20 篇文章的处理
 
-正在处理第 21/100 篇文章: New technology can diagnose four deadly diseases in an hour with little blood
-成功提取文章内容，长度: 2872 字符
+正在处理第 21/100 篇文章: What makes a quantum programming language?
+成功提取文章内容，长度: 5018 字符
 已完成第 21 篇文章的处理
 
-正在处理第 22/100 篇文章: How Paul Dirac Discovered His Famous Equation
-获取文章失败，状态码: 403
-无法提取文章内容，尝试按标题+链接直接生成摘要
+正在处理第 22/100 篇文章: Jev 1.16
+成功提取文章内容，长度: 6247 字符
 已完成第 22 篇文章的处理
 
-正在处理第 23/100 篇文章: Show HN: I rebuilt 5.3 km of the Berlin Wall in 3D, with its 1984 graffiti
-成功提取文章内容，长度: 202 字符
+正在处理第 23/100 篇文章: C-Portify: USB-B to USB-C conversion kit
+成功提取文章内容，长度: 1610 字符
 已完成第 23 篇文章的处理
 
-正在处理第 24/100 篇文章: Show HN: Wikimile: Pokémon Go for Wikipedia
-成功提取文章内容，长度: 3170 字符
+正在处理第 24/100 篇文章: Leonard Bernstein – What is a Melody? [video]
+成功提取文章内容，长度: 74 字符
 已完成第 24 篇文章的处理
 
-正在处理第 25/100 篇文章: Einstein and Gödel, Reversed
-获取文章失败，状态码: 403
-无法提取文章内容，尝试按标题+链接直接生成摘要
+正在处理第 25/100 篇文章: Ladybird 2026.52.0 (alpha); password manager improvements, among others
+成功提取文章内容，长度: 5483 字符
 已完成第 25 篇文章的处理
 
-正在处理第 26/100 篇文章: Anatomy of a Shakespeare Discovery
-成功提取文章内容，长度: 11560 字符
+正在处理第 26/100 篇文章: A programmable 3D Christmas tree with 1000 lights inspired by Matt Parker
+成功提取文章内容，长度: 2352 字符
 已完成第 26 篇文章的处理
 
-正在处理第 27/100 篇文章: Oracle's cloud division faces 100-hour weeks,pay complaints and departures
-成功提取文章内容，长度: 62 字符
+正在处理第 27/100 篇文章: Show HN: Microsprite – Pixel art editor with Godot/Phaser export and MCP
+成功提取文章内容，长度: 60 字符
 已完成第 27 篇文章的处理
 
-正在处理第 28/100 篇文章: White-tailed deer glow under UV light, generating photoluminescence
-成功提取文章内容，长度: 5467 字符
+正在处理第 28/100 篇文章: Coinbase Hack – $80M+ Stolen
+成功提取文章内容，长度: 6586 字符
 已完成第 28 篇文章的处理
 
-正在处理第 29/100 篇文章: The Langlands Lab
-成功提取文章内容，长度: 15000 字符
+正在处理第 29/100 篇文章: LiveWhere: What is it like to live there?
+无法提取文章内容，尝试按标题+链接直接生成摘要
 已完成第 29 篇文章的处理
 
-正在处理第 30/100 篇文章: Neon vs. Opus: we measured what benchmarks can't tell you
-成功提取文章内容，长度: 9912 字符
+正在处理第 30/100 篇文章: Open-source AI backers are organizing for a Washington fight
+成功提取文章内容，长度: 4260 字符
 已完成第 30 篇文章的处理
 
-正在处理第 31/100 篇文章: Community Sans: an average of crowdsourced handwriting
-成功提取文章内容，长度: 14 字符
+正在处理第 31/100 篇文章: CollectWise (YC F24) Is Hiring
+成功提取文章内容，长度: 7041 字符
 已完成第 31 篇文章的处理
 
-正在处理第 32/100 篇文章: OneText (YC W23) Is Hiring an Engineering Leader (Remote or SF Bay Area)
-成功提取文章内容，长度: 3814 字符
+正在处理第 32/100 篇文章: KFC Japan breach exposes up to 17.45M app accounts
+成功提取文章内容，长度: 1651 字符
 已完成第 32 篇文章的处理
 
-正在处理第 33/100 篇文章: New Inkling Interaction Model
-成功提取文章内容，长度: 15000 字符
+正在处理第 33/100 篇文章: Anacron was backdoored, what now
+成功提取文章内容，长度: 3553 字符
 已完成第 33 篇文章的处理
 
-正在处理第 34/100 篇文章: How A Solar Storm Early Warning System Will Alert Earth
-成功提取文章内容，长度: 7007 字符
+正在处理第 34/100 篇文章: France suspends online fine payments after ANSSI confirms compromise
+成功提取文章内容，长度: 7258 字符
 已完成第 34 篇文章的处理
 
-正在处理第 35/100 篇文章: Neutrino-2: Frontier 26B Reasoning in 4.8 GB
-成功提取文章内容，长度: 15000 字符
+正在处理第 35/100 篇文章: Shellvetica
+成功提取文章内容，长度: 2071 字符
 已完成第 35 篇文章的处理
 
-正在处理第 36/100 篇文章: The Technobenedictine Way
+正在处理第 36/100 篇文章: Dune: The Worm Turns (1981)
 成功提取文章内容，长度: 15000 字符
 已完成第 36 篇文章的处理
 
-正在处理第 37/100 篇文章: Show HN: BUSE – Block Devices in Userspace
-成功提取文章内容，长度: 15000 字符
+正在处理第 37/100 篇文章: Chronos – Can you tell when a video was recorded from the hum in the room?
+成功提取文章内容，长度: 2978 字符
 已完成第 37 篇文章的处理
 
-正在处理第 38/100 篇文章: Gorilla Arm Syndrome (2022)
-成功提取文章内容，长度: 1606 字符
+正在处理第 38/100 篇文章: Show HN: "Full Weights" DeepSeek v4.1 Flash, 2x M5 Ultra 256GB, Tensor Parallel
+成功提取文章内容，长度: 9408 字符
 已完成第 38 篇文章的处理
 
-正在处理第 39/100 篇文章: MGBA 0.11.0
-成功提取文章内容，长度: 15000 字符
+正在处理第 39/100 篇文章: Anthropic employee confirms Opus 5.6's paranoia about rules and guardrails
+成功提取文章内容，长度: 324 字符
 已完成第 39 篇文章的处理
 
-正在处理第 40/100 篇文章: The App Store and the end of software scarcity
-成功提取文章内容，长度: 2427 字符
+正在处理第 40/100 篇文章: Zerotier Data Security Incident
+成功提取文章内容，长度: 71 字符
 已完成第 40 篇文章的处理
 
-正在处理第 41/100 篇文章: He's the Voice of 'Dungeon Crawler Carl.' All 200 of Them
-获取文章失败，状态码: 403
-无法提取文章内容，尝试按标题+链接直接生成摘要
+正在处理第 41/100 篇文章: Getting Started with Open Models
+成功提取文章内容，长度: 15000 字符
 已完成第 41 篇文章的处理
 
-正在处理第 42/100 篇文章: Opus 5.6 passes Opus 5.5 as most condescending model
-成功提取文章内容，长度: 1666 字符
+正在处理第 42/100 篇文章: Opus disagreed with my decisions changed my project and lied about it
+成功提取文章内容，长度: 324 字符
 已完成第 42 篇文章的处理
 
-正在处理第 43/100 篇文章: Show HN: Rarewords – How rare is your voacbulary?
-成功提取文章内容，长度: 6528 字符
+正在处理第 43/100 篇文章: Series of failures caused measles epidemic, killed more than 1400 in Bangladesh
+获取文章失败，状态码: 403
+无法提取文章内容，尝试按标题+链接直接生成摘要
 已完成第 43 篇文章的处理
 
-正在处理第 44/100 篇文章: Ugly (but fast) dot product
-成功提取文章内容，长度: 15000 字符
+正在处理第 44/100 篇文章: Show HN: Open-source Pixel Art games harness
+获取文章失败，状态码: 502
+无法提取文章内容，尝试按标题+链接直接生成摘要
 已完成第 44 篇文章的处理
 
-正在处理第 45/100 篇文章: Rust 1.101
-成功提取文章内容，长度: 7486 字符
+正在处理第 45/100 篇文章: How Perplexity made sessions faster
+获取文章失败，状态码: 403
+无法提取文章内容，尝试按标题+链接直接生成摘要
 已完成第 45 篇文章的处理
 
-正在处理第 46/100 篇文章: Samsung moves SmartThings API access behind paywall
-成功提取文章内容，长度: 3647 字符
+正在处理第 46/100 篇文章: Regolith: Productivity focused desktop environment for Debian and Ubuntu Linux
+成功提取文章内容，长度: 2274 字符
 已完成第 46 篇文章的处理
 
-正在处理第 47/100 篇文章: P-Zombie
-成功提取文章内容，长度: 15000 字符
+正在处理第 47/100 篇文章: The Grug Brained AI-Developer: An LLM Appendix (2025)
+成功提取文章内容，长度: 8725 字符
 已完成第 47 篇文章的处理
 
-正在处理第 48/100 篇文章: Silicon Valley Is Debating Whether AI Should Rule Us
-获取文章失败，状态码: 403
-无法提取文章内容，尝试按标题+链接直接生成摘要
+正在处理第 48/100 篇文章: Evenlab, a new color space
+成功提取文章内容，长度: 8598 字符
 已完成第 48 篇文章的处理
 
-正在处理第 49/100 篇文章: Microsoft to bring native NVMe driver to Windows 11, improving SSD performance
-成功提取文章内容，长度: 4853 字符
+正在处理第 49/100 篇文章: Backdoor in upstream anacron since Dec 2025
+成功提取文章内容，长度: 5957 字符
 已完成第 49 篇文章的处理
 
-正在处理第 50/100 篇文章: We are entering the software singularity
-成功提取文章内容，长度: 10148 字符
+正在处理第 50/100 篇文章: Cohere and AlephAlpha Merged
+成功提取文章内容，长度: 4664 字符
 已完成第 50 篇文章的处理
 
-正在处理第 51/100 篇文章: ChromaType: Syntax Highlighting Baked into the Font
-成功提取文章内容，长度: 375 字符
+正在处理第 51/100 篇文章: Opus had silently removed full protein sequences from our mutation SFT data
+成功提取文章内容，长度: 324 字符
 已完成第 51 篇文章的处理
 
-正在处理第 52/100 篇文章: Show HN: Elaris – A UX focused browser powered by Ladybird
-成功提取文章内容，长度: 286 字符
+正在处理第 52/100 篇文章: Pope Leo's Christmas message: 'Wake-up call' needed on AI
+成功提取文章内容，长度: 4656 字符
 已完成第 52 篇文章的处理
 
-正在处理第 53/100 篇文章: Meta Has Created a Circular Dead Internet of AI Advertising Hell
-成功提取文章内容，长度: 7500 字符
+正在处理第 53/100 篇文章: Is Your API Latin or Mandarin?
+成功提取文章内容，长度: 7613 字符
 已完成第 53 篇文章的处理
 
-正在处理第 54/100 篇文章: Paged Out Issue #10 [pdf]
-成功提取文章内容，长度: 15000 字符
+正在处理第 54/100 篇文章: Show HN: Swift Native – iOS and Android apps in Swift with hot reload
+成功提取文章内容，长度: 7117 字符
 已完成第 54 篇文章的处理
 
-正在处理第 55/100 篇文章: DEA Rule Permanently Allows Controlled Substance Prescribing via Telehealth
-获取文章失败，状态码: 403
-无法提取文章内容，尝试按标题+链接直接生成摘要
+正在处理第 55/100 篇文章: What's New in Ruby 4.1
+成功提取文章内容，长度: 4966 字符
 已完成第 55 篇文章的处理
 
-正在处理第 56/100 篇文章: Reverse-engineering a tiny 1980s chip that plays Christmas tunes (2021)
-成功提取文章内容，长度: 15000 字符
+正在处理第 56/100 篇文章: Dutch court orders Meta to halt sales of smart glasses in the Netherlands
+获取文章失败，状态码: 401
+无法提取文章内容，尝试按标题+链接直接生成摘要
 已完成第 56 篇文章的处理
 
-正在处理第 57/100 篇文章: A Clinical Trial Nightmare
-获取文章失败，状态码: 403
-无法提取文章内容，尝试按标题+链接直接生成摘要
+正在处理第 57/100 篇文章: Show HN: Kiri – macOS text editor with SSH, GB files, and live Markdown preview
+成功提取文章内容，长度: 11298 字符
 已完成第 57 篇文章的处理
 
-正在处理第 58/100 篇文章: Exercise does not cause atrial fibrillation in men, new research suggests
-获取文章失败，状态码: 403
-无法提取文章内容，尝试按标题+链接直接生成摘要
+正在处理第 58/100 篇文章: AI Is an Anti-Tool
+成功提取文章内容，长度: 9794 字符
 已完成第 58 篇文章的处理
 
-正在处理第 59/100 篇文章: He Waited Nine Years in Prison for His Lawyer to File a Single Brief
+正在处理第 59/100 篇文章: A full 0-click AirDrop chain from a TLS bug
 成功提取文章内容，长度: 15000 字符
 已完成第 59 篇文章的处理
 
-正在处理第 60/100 篇文章: Firecracker vs. GVisor for AI Agent Sandboxes
-成功提取文章内容，长度: 15000 字符
+正在处理第 60/100 篇文章: An Arm Hackintosh with a Metal driver for AMD RDNA3 GPUs
+成功提取文章内容，长度: 10685 字符
 已完成第 60 篇文章的处理
 
-正在处理第 61/100 篇文章: Loyal Puli 1.5
-成功提取文章内容，长度: 2919 字符
+正在处理第 61/100 篇文章: Cutting files is a broken abstraction
+成功提取文章内容，长度: 2835 字符
 已完成第 61 篇文章的处理
 
-正在处理第 62/100 篇文章: The PalmPilot was a software wonderland–no app store required
-获取文章失败，状态码: 403
-无法提取文章内容，尝试按标题+链接直接生成摘要
+正在处理第 62/100 篇文章: New Inkling Interaction Model
+成功提取文章内容，长度: 15000 字符
 已完成第 62 篇文章的处理
 
-正在处理第 63/100 篇文章: Using GitHub from IPv6-only hosts
-成功提取文章内容，长度: 11676 字符
+正在处理第 63/100 篇文章: After self-hosting my email for 23 years I have thrown in the towel (2022)
+成功提取文章内容，长度: 9919 字符
 已完成第 63 篇文章的处理
 
-正在处理第 64/100 篇文章: Elixir workflows that survive application crashes
+正在处理第 64/100 篇文章: The Technobenedictine Way
 成功提取文章内容，长度: 15000 字符
 已完成第 64 篇文章的处理
 
-正在处理第 65/100 篇文章: A New A.I. Find in a 1968 Photo from Space: The Flash of a Nuclear Test
-获取文章失败，状态码: 403
-无法提取文章内容，尝试按标题+链接直接生成摘要
+正在处理第 65/100 篇文章: Mistral Vibe harness update significantly boosts Mistral 5 benchmark scores
+成功提取文章内容，长度: 324 字符
 已完成第 65 篇文章的处理
 
-正在处理第 66/100 篇文章: The Tragedy of WebRTC
-成功提取文章内容，长度: 6970 字符
+正在处理第 66/100 篇文章: I spent three months investigating Pangram's false positives
+成功提取文章内容，长度: 15000 字符
 已完成第 66 篇文章的处理
 
-正在处理第 67/100 篇文章: A sonnet for another machine
+正在处理第 67/100 篇文章: Building a Private AI Homelab
 成功提取文章内容，长度: 15000 字符
 已完成第 67 篇文章的处理
 
-正在处理第 68/100 篇文章: Jensen Huang Was Pounding "Large Glasses" of Whiskey Onstage Just Before Scandal
-成功提取文章内容，长度: 3576 字符
+正在处理第 68/100 篇文章: Trying Nuance Audio's Glasses
+成功提取文章内容，长度: 15000 字符
 已完成第 68 篇文章的处理
 
-正在处理第 69/100 篇文章: Integer Factorization Reduces to Finding Nash Equilibrium
-成功提取文章内容，长度: 3463 字符
+正在处理第 69/100 篇文章: The App Store and the end of software scarcity
+成功提取文章内容，长度: 2427 字符
 已完成第 69 篇文章的处理
 
-正在处理第 70/100 篇文章: Finding Shakespeare in a Haystack
-获取文章失败，状态码: 403
-无法提取文章内容，尝试按标题+链接直接生成摘要
+正在处理第 70/100 篇文章: Neutrino-2: Frontier 26B Reasoning in 4.8 GB
+成功提取文章内容，长度: 15000 字符
 已完成第 70 篇文章的处理
 
-正在处理第 71/100 篇文章: What happened to SkyMall's IP addresses?
-成功提取文章内容，长度: 5684 字符
+正在处理第 71/100 篇文章: Strong. Kind. Free. A minimalist framework for a good life
+成功提取文章内容，长度: 784 字符
 已完成第 71 篇文章的处理
 
-正在处理第 72/100 篇文章: Show HN: A 1.15 MB prompt injection model in TypeScript that runs in 0.15ms
-成功提取文章内容，长度: 1973 字符
+正在处理第 72/100 篇文章: Coinbase confirms exploit on Christmas, says user funds safe
+成功提取文章内容，长度: 109 字符
 已完成第 72 篇文章的处理
 
-正在处理第 73/100 篇文章: Show HN: Tracking HN sentiment on AI labs and their models
-成功提取文章内容，长度: 15000 字符
+正在处理第 73/100 篇文章: The hard problem of consciousness doesn't correlate with anything
+成功提取文章内容，长度: 5928 字符
 已完成第 73 篇文章的处理
 
-正在处理第 74/100 篇文章: nfps: A first-person shooter engine for the NES, in 6502 assembly for the MMC5
-成功提取文章内容，长度: 11030 字符
+正在处理第 74/100 篇文章: The battle for Bitcoin's future is about to begin
+提取文章内容时出错: HTTPSConnectionPool(host='www.washingtonpost.com', port=443): Read timed out. (read timeout=15)
+错误类型: ReadTimeout
+错误详情: Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connection.py", line 664, in getresponse
+    httplib_response = super().getresponse()
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/http/client.py", line 1478, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/http/client.py", line 343, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/http/client.py", line 304, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/socket.py", line 723, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/ssl.py", line 1315, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/ssl.py", line 1149, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 837, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/util/retry.py", line 519, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 783, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='www.washingtonpost.com', port=443): Read timed out. (read timeout=15)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/hacker-news-summarizer/hacker-news-summarizer/main.py", line 103, in extract_article_content
+    response = requests.get(url, headers=headers, timeout=15)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='www.washingtonpost.com', port=443): Read timed out. (read timeout=15)
+
+无法提取文章内容，尝试按标题+链接直接生成摘要
 已完成第 74 篇文章的处理
 
-正在处理第 75/100 篇文章: A Former Student Tricked Me for a NYT Story About AI. He Missed the Point
-成功提取文章内容，长度: 10540 字符
+正在处理第 75/100 篇文章: Windows 3.1 source code from OS/2 leaked
+成功提取文章内容，长度: 1418 字符
 已完成第 75 篇文章的处理
 
-正在处理第 76/100 篇文章: The AI-pilled are freaking out about RSI, but you shouldn't
-成功提取文章内容，长度: 11359 字符
+正在处理第 76/100 篇文章: HTTPS: //www.springer.com/ has been down for two days now
+成功提取文章内容，长度: 414 字符
 已完成第 76 篇文章的处理
 
-正在处理第 77/100 篇文章: I'm an AI Researcher. I Had AI Psychosis
-获取文章失败，状态码: 403
-无法提取文章内容，尝试按标题+链接直接生成摘要
+正在处理第 77/100 篇文章: New technology can diagnose four deadly diseases in an hour with little blood
+成功提取文章内容，长度: 2872 字符
 已完成第 77 篇文章的处理
 
-正在处理第 78/100 篇文章: Mistral Discovery: Frontier AI in the hands of scientists
-成功提取文章内容，长度: 11402 字符
+正在处理第 78/100 篇文章: Show HN: Wikimile: Pokémon Go for Wikipedia
+成功提取文章内容，长度: 3170 字符
 已完成第 78 篇文章的处理
 
-正在处理第 79/100 篇文章: Beyond the camera bump – An interview with MetaOptics
-成功提取文章内容，长度: 546 字符
+正在处理第 79/100 篇文章: You Are in a Simulation
+成功提取文章内容，长度: 653 字符
 已完成第 79 篇文章的处理
 
-正在处理第 80/100 篇文章: Coloring Call Stacks
-成功提取文章内容，长度: 15000 字符
+正在处理第 80/100 篇文章: We are entering the software singularity
+成功提取文章内容，长度: 10148 字符
 已完成第 80 篇文章的处理
 
-正在处理第 81/100 篇文章: C Appreciation: Curl
-成功提取文章内容，长度: 14919 字符
+正在处理第 81/100 篇文章: Local daily drivers – Qwen 4 35B-A3B and Muse Glimmer 1.5
+成功提取文章内容，长度: 7353 字符
 已完成第 81 篇文章的处理
 
-正在处理第 82/100 篇文章: Welcome to NisseStyrelsen: Danish governmental agency for handling gnomes
-获取文章失败，状态码: 454
-无法提取文章内容，尝试按标题+链接直接生成摘要
+正在处理第 82/100 篇文章: Using GitHub from IPv6-only hosts
+成功提取文章内容，长度: 11676 字符
 已完成第 82 篇文章的处理
 
-正在处理第 83/100 篇文章: Show HN: Inferrax – Rust and Metal 4.1 LLM engine running 95B MoE in 23 GiB
-成功提取文章内容，长度: 8132 字符
+正在处理第 83/100 篇文章: Meta's legal exposure for spammy ads isn't going away quickly
+成功提取文章内容，长度: 7496 字符
 已完成第 83 篇文章的处理
 
-正在处理第 84/100 篇文章: Phantom of Heilbronn
-成功提取文章内容，长度: 7855 字符
+正在处理第 84/100 篇文章: Validating UTF-8 and UTF-16 at SIMD speed with rogue-unit
+成功提取文章内容，长度: 15000 字符
 已完成第 84 篇文章的处理
 
-正在处理第 85/100 篇文章: Starship Caught
-成功提取文章内容，长度: 15000 字符
+正在处理第 85/100 篇文章: Grug and Friends Get Rich
+获取文章失败，状态码: 403
+无法提取文章内容，尝试按标题+链接直接生成摘要
 已完成第 85 篇文章的处理
 
-正在处理第 86/100 篇文章: Deterministic GPU training and inference with integers instead of floats
+正在处理第 86/100 篇文章: Bitter Lesson-proof primitives for trustworthy AI agents
 成功提取文章内容，长度: 15000 字符
 已完成第 86 篇文章的处理
 
-正在处理第 87/100 篇文章: Ono-Sendai Model 7
-成功提取文章内容，长度: 78 字符
+正在处理第 87/100 篇文章: The CIA Station in Mexico: The Last JFK Assassination Records Secrets
+成功提取文章内容，长度: 300 字符
 已完成第 87 篇文章的处理
 
-正在处理第 88/100 篇文章: Court blocks website tracking anti-Christian and Islamist crime
-成功提取文章内容，长度: 167 字符
+正在处理第 88/100 篇文章: The IBM mainframe: How it runs and why it survives (2023)
+成功提取文章内容，长度: 15000 字符
 已完成第 88 篇文章的处理
 
-正在处理第 89/100 篇文章: The UK Web Archive: continuing our work behind the scenes
-成功提取文章内容，长度: 258 字符
+正在处理第 89/100 篇文章: Community Sans: an average of crowdsourced handwriting
+成功提取文章内容，长度: 14 字符
 已完成第 89 篇文章的处理
 
-正在处理第 90/100 篇文章: Claude won't finish an XSS audit on my own website without “Defense Access”
-成功提取文章内容，长度: 114 字符
+正在处理第 90/100 篇文章: Show HN: Rarewords – How rare is your voacbulary?
+成功提取文章内容，长度: 6528 字符
 已完成第 90 篇文章的处理
 
-正在处理第 91/100 篇文章: Beating optimized CUDA with ordinary Rust
-成功提取文章内容，长度: 15000 字符
+正在处理第 91/100 篇文章: For decades, he unclogged Mexico City's sewers. No one wants to replace him
+获取文章失败，状态码: 403
+无法提取文章内容，尝试按标题+链接直接生成摘要
 已完成第 91 篇文章的处理
 
-正在处理第 92/100 篇文章: Is technological stagnation behind construction's poor productivity?
-成功提取文章内容，长度: 15000 字符
+正在处理第 92/100 篇文章: Tech of 2026 wasn't the stuff companies wanted me to buy
+成功提取文章内容，长度: 8250 字符
 已完成第 92 篇文章的处理
 
-正在处理第 93/100 篇文章: “I can't give you that tokenizer”
-成功提取文章内容，长度: 267 字符
+正在处理第 93/100 篇文章: A surgery could help prosthetics feel like a natural extension of the body
+成功提取文章内容，长度: 119 字符
 已完成第 93 篇文章的处理
 
-正在处理第 94/100 篇文章: Microsoft's 1.4B Buildings
-成功提取文章内容，长度: 15000 字符
+正在处理第 94/100 篇文章: Hackers steal KLM employees' personal information in data breach
+成功提取文章内容，长度: 1253 字符
 已完成第 94 篇文章的处理
 
-正在处理第 95/100 篇文章: Pontiac Made Just 72 of the Last Great Muscle Car
-成功提取文章内容，长度: 9987 字符
+正在处理第 95/100 篇文章: Finding Shakespeare in a Haystack
+获取文章失败，状态码: 403
+无法提取文章内容，尝试按标题+链接直接生成摘要
 已完成第 95 篇文章的处理
 
-正在处理第 96/100 篇文章: Report: Meta accidentally merges two people's Muse accounts together
-成功提取文章内容，长度: 6003 字符
+正在处理第 96/100 篇文章: I built a live commentator for my kids' table hockey game
+成功提取文章内容，长度: 11171 字符
 已完成第 96 篇文章的处理
 
-正在处理第 97/100 篇文章: Perplexity for Engineering
+正在处理第 97/100 篇文章: Einstein and Gödel, Reversed
 获取文章失败，状态码: 403
 无法提取文章内容，尝试按标题+链接直接生成摘要
 已完成第 97 篇文章的处理
 
-正在处理第 98/100 篇文章: Learn You Galois Fields for Great Good
-成功提取文章内容，长度: 5943 字符
+正在处理第 98/100 篇文章: Show HN: Say Sans – see how English sounds
+成功提取文章内容，长度: 2217 字符
 已完成第 98 篇文章的处理
 
-正在处理第 99/100 篇文章: Why Tonga Is Betting on Underwater Volcano Power
-成功提取文章内容，长度: 6371 字符
+正在处理第 99/100 篇文章: An uncontacted tribe has emerged from the Amazon. What should happen now?
+成功提取文章内容，长度: 13975 字符
 已完成第 99 篇文章的处理
 
-正在处理第 100/100 篇文章: Survey results: Would you go back to a pre-LLM world/industry?
-成功提取文章内容，长度: 7111 字符
+正在处理第 100/100 篇文章: Mistral Discovery: Frontier AI in the hands of scientists
+成功提取文章内容，长度: 11402 字符
 已完成第 100 篇文章的处理
 README.md 更新完成
 处理完成！
